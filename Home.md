@@ -1,1 +1,78 @@
-Welcome to the katanakit-js wiki!
+# `katanakit-js`
+
+A framework-agnostic TypeScript toolkit for the services most projects need:
+typed HTTP, validation, caching, filesystem and browser utilities, and
+framework integrations. It uses ESM, is safe to import during SSR, and keeps
+optional framework integrations on separate package entry points.
+
+[Documentation](Docs-index) ·
+[Getting started](Docs-Guides-Getting-started) ·
+[API reference](https://docs.senseikatana.com/api/) ·
+[Examples](https://github.com/senseikatana/katanakit-js/tree/main/examples)
+
+## Install
+
+```bash
+npm install katanakit-js
+# or
+bun add katanakit-js
+```
+
+Requires Node.js >= 22.18 or Bun >= 1.2. See the
+[installation guide](Docs-Guides-Getting-started) for
+CDN usage, package entry points, and integration requirements.
+
+## Quick start
+
+```ts
+import { defineApiConfig, useGetApi } from "katanakit-js";
+
+defineApiConfig({
+  pokeapi: {
+    baseUri: "https://pokeapi.co/api/v2",
+    endpoints: { pokemonById: "/pokemon/:id/" },
+  },
+});
+
+const result = await useGetApi<{ name: string }>("pokeapi", "pokemonById", {
+  params: { id: 25 },
+});
+
+if (result.ok) {
+  console.log(result.data.name); // "pikachu"
+} else {
+  console.error(result.error.message);
+}
+```
+
+Fallible operations return a **Safe Result** (`{ data, error, ok }`) instead
+of throwing for expected failures. The
+[first API client tutorial](Docs-Tutorials-First-api-client)
+adds validation and caching to this example.
+
+## What it includes
+
+- HTTP clients with typed results and Zod validation
+- TanStack Query caching and framework adapters for React, Vue, Solid, Svelte,
+  Angular, Nuxt, and other runtimes
+- Services for logging, storage, filesystem access, dates, DOM, and more
+- Optional integrations for services such as Notion, WordPress, InsForge,
+  Telegram, WhatsApp, and AI assistants
+
+Browse the [guides](Docs-Guides-Getting-started),
+[service documentation](Docs-Guides-Services-index), and
+[adapter guides](Docs-Guides-Framework-adapters) for
+setup and usage details.
+
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/senseikatana/katanakit-js/blob/main/CONTRIBUTING.md) for development instructions.
+To report a vulnerability, follow [SECURITY.md](https://github.com/senseikatana/katanakit-js/blob/main/SECURITY.md).
+
+## License
+
+MIT
+
+---
+
+**Browse the Wiki:** [[Docs-index|Documentation]] · [[Docs-Guides-Getting-started|Getting Started]] · [[Docs-Tutorials-First-api-client|First API Client Tutorial]]
