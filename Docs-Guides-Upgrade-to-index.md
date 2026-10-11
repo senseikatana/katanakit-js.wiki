@@ -17,12 +17,12 @@ migration guide. Each one answers the same three questions in the same order:
 | 2.x | v3 | [Upgrade to v3](Docs-Guides-Upgrade-to-V3) |
 | 1.x | v2 | [Upgrade to v2](Docs-Guides-Upgrade-to-V2) |
 
-> [!TIP]
-> **Patch and minor releases never break**
->
-> Within a major, upgrades are `npm install katanakit-js@^6`. Breaking changes
-> only ever land in a `.0.0` release; the rest of the story lives in the
-> [changelog](https://docs.senseikatana.com/changelog).
+::: tip Patch and minor releases never break
+Within a major, upgrades are `npm install katanakit-js@^6`. Breaking changes
+only ever land in a `.0.0` release; the rest of the story lives in the
+[changelog](https://docs.senseikatana.com/changelog).
+:::
+
 ## Not sure where you are?
 
 ```bash

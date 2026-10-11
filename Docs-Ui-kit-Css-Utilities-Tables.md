@@ -41,9 +41,9 @@ Control table layout behavior and how table borders are rendered.
 </table>
 ```
 
-> [!TIP]
-> **Use `.table-fixed` for consistent column widths. Combined with `.w-full`, columns will be equally distributed regardless of content.**
->
+::: tip
+Use `.table-fixed` for consistent column widths. Combined with `.w-full`, columns will be equally distributed regardless of content.
+:::
 
 ## SCSS Source
 

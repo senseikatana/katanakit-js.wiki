@@ -1,5 +1,3 @@
-# Generic Watch
-
 `useKatanaWatch` (aliased as `useWatch`) is a generic watcher for any Vue state. Props come straight from the native `watch` — same source, callback and options types (`WatchSource`, `WatchCallback`, `WatchOptions` in `src/types/`) — with `deep: true` by default. The callback accepts any internal function: sync or async, with `(newValue, oldValue)` args or with no args. The watcher stops automatically on unmount.
 
 ```ts

@@ -26,25 +26,7 @@ row.append(
 | `label`   | `string`                                                    | `""`        | Badge text.        |
 | `variant` | `"neutral" \| "info" \| "success" \| "warning" \| "danger"` | `"neutral"` | Semantic color.    |
 
-> [!TIP]
-> **Dark mode**
->
-> Variants use KatanaKit palette tokens, so they invert automatically with
-> `data-theme="dark"` (toggle the site theme to see it).
-<script setup lang="ts">
-import { onMounted, ref } from "vue";
-
-import { useBadge } from "@katanakit/ui";
-
-const badges = ref<HTMLElement>();
-
-onMounted(() => {
-	badges.value?.append(
-		useBadge({ label: "Draft" }),
-		useBadge({ label: "Info", variant: "info" }),
-		useBadge({ label: "Paid", variant: "success" }),
-		useBadge({ label: "Pending", variant: "warning" }),
-		useBadge({ label: "Failed", variant: "danger" }),
-	);
-});
-</script>
+::: tip Dark mode
+Variants use KatanaKit palette tokens, so they invert automatically with
+`data-theme="dark"` (toggle the site theme to see it).
+:::

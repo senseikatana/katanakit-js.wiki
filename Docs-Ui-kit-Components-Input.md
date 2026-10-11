@@ -45,39 +45,8 @@ useInput({ label: "Email", type: "email", error: "Enter a valid email." });
 | `disabled`    | `boolean`                                                  | `false`  | Native disabled state.                        |
 | `onInput`     | `(value: string) => void`                                  | —        | Fired on every `input` event.                 |
 
-> [!TIP]
-> **Validation**
->
-> Pair the field with `useValidate()` from `katanakit-js`: run the Safe Result
-> and pass `error.issues[0].message` to `useInput` — or rebuild the field when
-> the state changes.
-<script setup lang="ts">
-import { onMounted, ref } from "vue";
-
-import { useInput } from "@katanakit/ui";
-
-const basic = ref<HTMLElement>();
-const errors = ref<HTMLElement>();
-
-onMounted(() => {
-	basic.value?.append(
-		useInput({
-			label: "Email",
-			type: "email",
-			name: "email",
-			placeholder: "you@example.com",
-			help: "We only use it for receipts.",
-		}).root,
-		useInput({ label: "Password", type: "password", name: "password", value: "secret" }).root,
-	);
-	errors.value?.append(
-		useInput({
-			label: "Email",
-			type: "email",
-			name: "email-error",
-			value: "not-an-email",
-			error: "Enter a valid email.",
-		}).root,
-	);
-});
-</script>
+::: tip Validation
+Pair the field with `useValidate()` from `katanakit-js`: run the Safe Result
+and pass `error.issues[0].message` to `useInput` — or rebuild the field when
+the state changes.
+:::

@@ -14,13 +14,35 @@ neobrutalist designs.
 Each preview runs in a sandboxed iframe with Tailwind compiled **only** for these
 snippets, so the utilities never leak into the KatanaKit theme.
 
-> Live interactive preview is available on the [documentation website](Docs-Ui-kit-Hyperui).
+<HyperUiShowcase
+  src="/hyperui/marketing/ctas/1.html"
+  dark-src="/hyperui/marketing/ctas/1-dark.html"
+  label="Call to action"
+  category="marketing"
+/>
 
-> Live interactive preview is available on the [documentation website](Docs-Ui-kit-Hyperui).
+<HyperUiShowcase
+  src="/hyperui/marketing/buttons/1.html"
+  dark-src="/hyperui/marketing/buttons/1-dark.html"
+  label="Buttons"
+  category="marketing"
+/>
 
-> Live interactive preview is available on the [documentation website](Docs-Ui-kit-Hyperui).
+<HyperUiShowcase
+  src="/hyperui/application/badges/1.html"
+  dark-src="/hyperui/application/badges/1-dark.html"
+  label="Badges"
+  category="application"
+  :height="260"
+/>
 
-> Live interactive preview is available on the [documentation website](Docs-Ui-kit-Hyperui).
+<HyperUiShowcase
+  src="/hyperui/neobrutalism/buttons/1.html"
+  dark-src="/hyperui/neobrutalism/buttons/1-dark.html"
+  label="Neobrutalism buttons"
+  category="neobrutalism"
+  :height="260"
+/>
 
 ## Full catalog
 
@@ -142,10 +164,9 @@ so HyperUI markup is **not** drop-in for `.kk-*` pages.
 | Refresh the catalog            | `node scripts/sync-hyperui.mjs` (re-clones upstream `main`, re-vendors, regenerates catalog) |
 
 Adding a preview = drop the upstream HTML under `docs/public/hyperui/…` and add one
-`> Live interactive preview is available on the [documentation website](Docs-Ui-kit-Hyperui).` — Tailwind picks up new classes through `@source`.
+`<HyperUiShowcase />` — Tailwind picks up new classes through `@source`.
 
-> [!NOTE]
-> **License**
->
-> HyperUI is released under the [MIT License](https://github.com/markmead/hyperui/blob/main/LICENSE).
-> Previews link back to the upstream source file.
+::: info License
+HyperUI is released under the [MIT License](https://github.com/markmead/hyperui/blob/main/LICENSE).
+Previews link back to the upstream source file.
+:::

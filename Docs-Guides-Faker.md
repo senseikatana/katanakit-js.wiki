@@ -36,11 +36,13 @@ await useFakeSeed(seed); // replay the exact same sequence
 const id = await useFakeUuid();
 ```
 
-> [!WARNING]
-> **Determinism is not security**
->
-> A seeded UUID is predictable. For real identifiers use `useUuid()`
-> (`crypto.randomUUID`), never `useFakeUuid()` with a fixed seed.
+::: warning Determinism is not security
+
+A seeded UUID is predictable. For real identifiers use `useUuid()`
+(`crypto.randomUUID`), never `useFakeUuid()` with a fixed seed.
+
+:::
+
 ## Seed data (users, products, orders)
 
 Compose the helpers with `useFakeList` to build realistic fixtures, then write

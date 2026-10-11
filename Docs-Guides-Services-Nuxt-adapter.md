@@ -21,20 +21,20 @@ for types and runtime boundaries, not a second HTTP facade. `defineApiConfig()`
 still comes from `katanakit-js`, and every `useGetApi()` / `usePost()` call in a
 server route is a direct core call.
 
-> [!WARNING]
-> **Server-only vs client-safe**
->
-> `nuxt.service.ts` imports `node:module` at the top level to detect H3. Treat
-> `useUnwrap()`, `useSafeResponse()` and `useEventResponse()` as **server-only**.
-> The watcher module is client-safe and SSR-safe; client-only code can also
-> import it from `katanakit-js/adapters/vue`, which has no Node dependency.
-> [!TIP]
-> **h3 is detected, not required**
->
-> KatanaKit does not declare `h3` as a dependency. `useUnwrap()` resolves it
-> lazily from the host app and caches the result for the process lifetime. In a
-> Nuxt project H3 is already present; elsewhere the helper falls back to a
-> branded plain `Error` (see [`useUnwrap()`](#useunwrapresult-context)).
+::: warning Server-only vs client-safe
+`nuxt.service.ts` imports `node:module` at the top level to detect H3. Treat
+`useUnwrap()`, `useSafeResponse()` and `useEventResponse()` as **server-only**.
+The watcher module is client-safe and SSR-safe; client-only code can also
+import it from `katanakit-js/adapters/vue`, which has no Node dependency.
+:::
+
+::: tip h3 is detected, not required
+KatanaKit does not declare `h3` as a dependency. `useUnwrap()` resolves it
+lazily from the host app and caches the result for the process lifetime. In a
+Nuxt project H3 is already present; elsewhere the helper falls back to a
+branded plain `Error` (see [`useUnwrap()`](#useunwrapresult-context)).
+:::
+
 ## Quick example
 
 Register the API registry in a Nitro plugin, then map the result in a server
@@ -382,17 +382,6 @@ unchanged. The long name is the safer choice when a file also imports a
 framework-level watcher and you want the origin to be obvious at a glance.
 
 ```vue
-<script setup lang="ts">
-import { ref } from "vue";
-import { useWatch } from "katanakit-js/adapters/nuxt";
-
-const query = ref({ text: "", page: 1 });
-
-useWatch(query, (next, previous) => {
-  if (next.text !== previous?.text) next.page = 1; // reset pagination on search
-  track("filter-changed", next);
-});
-</script>
 ```
 
 **Real use case** — resetting dependent state in one place. Instead of wiring

@@ -114,12 +114,12 @@ that read `this.config`; components only import the methods.
 
 ### useInit(apisConfig) / useInitApis(apisConfig)
 
-> [!WARNING]
-> **Deprecated**
->
-> Both are deprecated in favor of [`defineApiConfig()`](#defineapiconfiginput),
-> which registers **and** returns the config. They remain exported for backwards
-> compatibility.
+::: warning Deprecated
+Both are deprecated in favor of [`defineApiConfig()`](#defineapiconfiginput),
+which registers **and** returns the config. They remain exported for backwards
+compatibility.
+:::
+
 `useInit()` merges (shallow-spreads) the given definitions into the singleton
 registry; `useInitApis()` is an alias that delegates to it. Called twice, the
 later definition wins for identical keys:
@@ -206,11 +206,11 @@ If you need the URL a request **did** use, read `result.url` from a
 
 ### useBuildApiUrl(apiName, endpointName, options?)
 
-> [!WARNING]
-> **Deprecated**
->
-> Behaviorally identical wrapper kept for backwards compatibility and scheduled
-> for removal in the next major. Use [`useBuildUrl()`](#usebuildurlapiname-endpointname-options).
+::: warning Deprecated
+Behaviorally identical wrapper kept for backwards compatibility and scheduled
+for removal in the next major. Use [`useBuildUrl()`](#usebuildurlapiname-endpointname-options).
+:::
+
 ## Requests per method
 
 Every request helper returns a `FetchResult<T>` and never throws. The method
@@ -470,13 +470,13 @@ wire-format fields.
 
 ### urlOptions (deprecated)
 
-> [!WARNING]
-> **Deprecated**
->
-> The nested form `{ urlOptions: { params, query, ignoreDefaultQuery } }` is kept
-> for backwards compatibility and scheduled for removal in the next major. Pass
-> the keys at the top level instead. When both are present, the flat keys win;
-> `undefined` flat keys never overwrite the nested values.
+::: warning Deprecated
+The nested form `{ urlOptions: { params, query, ignoreDefaultQuery } }` is kept
+for backwards compatibility and scheduled for removal in the next major. Pass
+the keys at the top level instead. When both are present, the flat keys win;
+`undefined` flat keys never overwrite the nested values.
+:::
+
 ### Body serialization
 
 Helpers and `useFetch()` share one serializer:

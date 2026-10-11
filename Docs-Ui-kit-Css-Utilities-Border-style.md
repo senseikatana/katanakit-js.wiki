@@ -32,9 +32,9 @@ Set the line style of an element's borders.
 <div class="border-none">No border</div>
 ```
 
-> [!TIP]
-> **Pair `.border-dashed` or `.border-dotted` with `.border` (which sets `border-width: 1px; border-style: solid`) by also adding the color class. The border-style class will override the solid style from `.border`.**
->
+::: tip
+Pair `.border-dashed` or `.border-dotted` with `.border` (which sets `border-width: 1px; border-style: solid`) by also adding the color class. The border-style class will override the solid style from `.border`.
+:::
 
 ## SCSS Source
 

@@ -1,5 +1,3 @@
-# Architecture
-
 KatanaKit follows **hexagonal architecture** (ports and adapters). The goal is a
 pure, framework-agnostic core surrounded by adapters that talk to the outside
 world (browser APIs, HTTP, frameworks) and a shared kernel of contracts.

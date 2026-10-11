@@ -1,17 +1,19 @@
 # Katana UI
 
-> [!WARNING]
-> **Status**
->
-> **Foundations available.** The first components (button, input, card, badge, alert)
-> live in the private `packages/ui` workspace (`@katanakit/ui`) and are styled with
-> the [SCSS framework](Docs-Ui-kit-Css-index) vendored in `katanakit-js` (`scss/`). The package is **not published to npm yet** — inside
-> this repo you import it by name, outside it you cannot install it. The rest of the kit
-> is still planned; the name **Katana UI** is provisional.
->
-> The full **SCSS framework reference** lives in this section too: design tokens, colors,
-> breakpoints, dark mode, `@apply`, layout mixins, every utility class and the complete
-> API reference.
+::: warning Status
+
+**Foundations available.** The first components (button, input, card, badge, alert)
+live in the private `packages/ui` workspace (`@katanakit/ui`) and are styled with
+the [SCSS framework](Docs-Ui-kit-Css-index) vendored in `katanakit-js` (`scss/`). The package is **not published to npm yet** — inside
+this repo you import it by name, outside it you cannot install it. The rest of the kit
+is still planned; the name **Katana UI** is provisional.
+
+The full **SCSS framework reference** lives in this section too: design tokens, colors,
+breakpoints, dark mode, `@apply`, layout mixins, every utility class and the complete
+API reference.
+
+:::
+
 ## Install and styles
 
 Import the stylesheet once (it ships the full vendored framework, dark-theme

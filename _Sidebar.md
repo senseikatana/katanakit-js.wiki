@@ -1,123 +1,122 @@
 * **Start here**
-  * [[Home|`katanakit-js`]]
-  * [[Docs-index|KatanaKit]]
-  * [[Docs-Guides-Getting-started|Getting Started]]
-  * [[Docs-Tutorials-First-api-client|Tutorial: Your First API Client]]
+  * [`katanakit-js`](Home)
+  * [Documentation](Docs-index)
+  * [Getting Started](Docs-Guides-Getting-started)
+  * [Tutorial: Your First API Client](Docs-Tutorials-First-api-client)
 
 * **Guides**
-  * [[Docs-Guides-Architecture|Architecture]]
-  * [[Docs-Guides-Assistant|Assistant (Kitt)]]
-  * [[Docs-Guides-Better-auth|Better Auth]]
-  * [[Docs-Guides-Bun-adapter|Bun Adapter]]
-  * [[Docs-Guides-Errors|Error Handling]]
-  * [[Docs-Guides-Faker|Faker (seed data)]]
-  * [[Docs-Guides-Filesystem|Filesystem (Node/Bun)]]
-  * [[Docs-Guides-Framework-adapters|Framework Adapters]]
-  * [[Docs-Guides-Getting-started|Getting Started]]
-  * [[Docs-Guides-Hono|Hono]]
-  * [[Docs-Guides-Insforge|InsForge]]
-  * [[Docs-Guides-Nestjs|NestJS]]
-  * [[Docs-Guides-Notion|Notion]]
-  * [[Docs-Guides-Photoswipe|PhotoSwipe]]
-  * [[Docs-Guides-Query-client|Query Client]]
-  * [[Docs-Guides-Roadmap|Roadmap]]
-  * [[Docs-Guides-Services-Astro-adapter|Astro Adapter]]
-  * [[Docs-Guides-Services-Converter|Converter]]
-  * [[Docs-Guides-Services-Dates|Dates]]
-  * [[Docs-Guides-Services-Dom|DOM]]
-  * [[Docs-Guides-Services-Error-helpers|Error Helpers]]
-  * [[Docs-Guides-Services-Express-server|Express Server]]
-  * [[Docs-Guides-Services-Formatter|Formatter]]
-  * [[Docs-Guides-Services-Generator|Generator]]
-  * [[Docs-Guides-Services-Geometry|Geometry]]
-  * [[Docs-Guides-Services-Http-client|HTTP Client]]
-  * [[Docs-Guides-Services-index|Services]]
-  * [[Docs-Guides-Services-Logger|Logger]]
-  * [[Docs-Guides-Services-Nuxt-adapter|Nuxt Adapter]]
-  * [[Docs-Guides-Services-Observer|Observer]]
-  * [[Docs-Guides-Services-Reactive|Reactive]]
-  * [[Docs-Guides-Services-Rss|RSS]]
-  * [[Docs-Guides-Services-Seo|SEO]]
-  * [[Docs-Guides-Services-Storage|Storage]]
-  * [[Docs-Guides-Services-Theme|Theme]]
-  * [[Docs-Guides-Services-Timing|Timing]]
-  * [[Docs-Guides-Services-Viewport|Viewport]]
-  * [[Docs-Guides-Services-Vue-adapter|Vue Adapter]]
-  * [[Docs-Guides-Services-Worker|Worker]]
-  * [[Docs-Guides-Telegram|Telegram]]
-  * [[Docs-Guides-Upgrade-to-index|Upgrade Guides]]
-  * [[Docs-Guides-Upgrade-to-V2|Upgrade to v2]]
-  * [[Docs-Guides-Upgrade-to-V3|Upgrade to v3]]
-  * [[Docs-Guides-Upgrade-to-V4|Upgrade to v4]]
-  * [[Docs-Guides-Upgrade-to-V5|Upgrade to v5]]
-  * [[Docs-Guides-Upgrade-to-V6|Upgrade to v6]]
-  * [[Docs-Guides-Watch|Generic Watch]]
-  * [[Docs-Guides-Whatsapp|WhatsApp]]
-  * [[Docs-Guides-Wordpress|WordPress]]
+  * [Architecture](Docs-Guides-Architecture)
+  * [Assistant (Kitt)](Docs-Guides-Assistant)
+  * [Better Auth](Docs-Guides-Better-auth)
+  * [Bun Adapter](Docs-Guides-Bun-adapter)
+  * [Error Handling](Docs-Guides-Errors)
+  * [Faker (seed data)](Docs-Guides-Faker)
+  * [Filesystem (Node/Bun)](Docs-Guides-Filesystem)
+  * [Framework Adapters](Docs-Guides-Framework-adapters)
+  * [Hono](Docs-Guides-Hono)
+  * [InsForge](Docs-Guides-Insforge)
+  * [NestJS](Docs-Guides-Nestjs)
+  * [Notion](Docs-Guides-Notion)
+  * [PhotoSwipe](Docs-Guides-Photoswipe)
+  * [Query Client](Docs-Guides-Query-client)
+  * [Roadmap](Docs-Guides-Roadmap)
+  * [Astro Adapter](Docs-Guides-Services-Astro-adapter)
+  * [Converter](Docs-Guides-Services-Converter)
+  * [Dates](Docs-Guides-Services-Dates)
+  * [DOM](Docs-Guides-Services-Dom)
+  * [Error Helpers](Docs-Guides-Services-Error-helpers)
+  * [Express Server](Docs-Guides-Services-Express-server)
+  * [Formatter](Docs-Guides-Services-Formatter)
+  * [Generator](Docs-Guides-Services-Generator)
+  * [Geometry](Docs-Guides-Services-Geometry)
+  * [HTTP Client](Docs-Guides-Services-Http-client)
+  * [Services](Docs-Guides-Services-index)
+  * [Logger](Docs-Guides-Services-Logger)
+  * [Nuxt Adapter](Docs-Guides-Services-Nuxt-adapter)
+  * [Observer](Docs-Guides-Services-Observer)
+  * [Reactive](Docs-Guides-Services-Reactive)
+  * [RSS](Docs-Guides-Services-Rss)
+  * [SEO](Docs-Guides-Services-Seo)
+  * [Storage](Docs-Guides-Services-Storage)
+  * [Theme](Docs-Guides-Services-Theme)
+  * [Timing](Docs-Guides-Services-Timing)
+  * [Viewport](Docs-Guides-Services-Viewport)
+  * [Vue Adapter](Docs-Guides-Services-Vue-adapter)
+  * [Worker](Docs-Guides-Services-Worker)
+  * [Telegram](Docs-Guides-Telegram)
+  * [Upgrade Guides](Docs-Guides-Upgrade-to-index)
+  * [Upgrade to v2](Docs-Guides-Upgrade-to-V2)
+  * [Upgrade to v3](Docs-Guides-Upgrade-to-V3)
+  * [Upgrade to v4](Docs-Guides-Upgrade-to-V4)
+  * [Upgrade to v5](Docs-Guides-Upgrade-to-V5)
+  * [Upgrade to v6](Docs-Guides-Upgrade-to-V6)
+  * [Generic Watch](Docs-Guides-Watch)
+  * [WhatsApp](Docs-Guides-Whatsapp)
+  * [WordPress](Docs-Guides-Wordpress)
 
 * **Explanation**
-  * [[Docs-Explanation-Decisions-Adr-0001-safe-results|ADR-0001: Safe Results instead of exceptions]]
-  * [[Docs-Explanation-Decisions-Adr-0002-singleton-facades|ADR-0002: Singleton facades exposed as use* functions]]
-  * [[Docs-Explanation-Decisions-Adr-0003-adapter-subpath-exports|ADR-0003: Framework adapters only on subpath exports]]
-  * [[Docs-Explanation-Decisions-Adr-0004-hexagonal-core|ADR-0004: Hexagonal layout with a pure core]]
-  * [[Docs-Explanation-Decisions-Adr-0005-docs-as-code|ADR-0005: Docs as code — generated reference, four page kinds]]
-  * [[Docs-Explanation-Decisions-index|Decision records (ADR)]]
-  * [[Docs-Explanation-index|Explanation]]
-  * [[Docs-Explanation-Why-katanakit|Why KatanaKit]]
+  * [ADR-0001: Safe Results instead of exceptions](Docs-Explanation-Decisions-Adr-0001-safe-results)
+  * [ADR-0002: Singleton facades exposed as use* functions](Docs-Explanation-Decisions-Adr-0002-singleton-facades)
+  * [ADR-0003: Framework adapters only on subpath exports](Docs-Explanation-Decisions-Adr-0003-adapter-subpath-exports)
+  * [ADR-0004: Hexagonal layout with a pure core](Docs-Explanation-Decisions-Adr-0004-hexagonal-core)
+  * [ADR-0005: Docs as code — generated reference, four page kinds](Docs-Explanation-Decisions-Adr-0005-docs-as-code)
+  * [Decision records (ADR)](Docs-Explanation-Decisions-index)
+  * [Explanation](Docs-Explanation-index)
+  * [Why KatanaKit](Docs-Explanation-Why-katanakit)
 
 * **UI Kit**
-  * [[Docs-Ui-kit-Architecture|Architecture]]
-  * [[Docs-Ui-kit-Components-Alert|Alert]]
-  * [[Docs-Ui-kit-Components-Badge|Badge]]
-  * [[Docs-Ui-kit-Components-Button|Button]]
-  * [[Docs-Ui-kit-Components-Card|Card]]
-  * [[Docs-Ui-kit-Components-Input|Input]]
-  * [[Docs-Ui-kit-Css-Core-Apply|@apply]]
-  * [[Docs-Ui-kit-Css-Core-Breakpoints|Breakpoints]]
-  * [[Docs-Ui-kit-Css-Core-Colors|Colors]]
-  * [[Docs-Ui-kit-Css-Core-Dark-mode|Dark Mode]]
-  * [[Docs-Ui-kit-Css-Core-Tokens|Design Tokens]]
-  * [[Docs-Ui-kit-Css-Getting-started|Getting Started]]
-  * [[Docs-Ui-kit-Css-index|KatanaKit CSS]]
-  * [[Docs-Ui-kit-Css-Mixins-Flex|Flexbox]]
-  * [[Docs-Ui-kit-Css-Mixins-Grid|Grid]]
-  * [[Docs-Ui-kit-Css-Reference-Api-reference|API Reference]]
-  * [[Docs-Ui-kit-Css-Reference-Architecture|Architecture]]
-  * [[Docs-Ui-kit-Css-Reference-Functions|Functions]]
-  * [[Docs-Ui-kit-Css-Utilities-Aspect-ratio|Aspect Ratio]]
-  * [[Docs-Ui-kit-Css-Utilities-Border-style|Border Style]]
-  * [[Docs-Ui-kit-Css-Utilities-Colors-extended|Extended Colors]]
-  * [[Docs-Ui-kit-Css-Utilities-Container|Container]]
-  * [[Docs-Ui-kit-Css-Utilities-Cursor|Cursor]]
-  * [[Docs-Ui-kit-Css-Utilities-Display|Display]]
-  * [[Docs-Ui-kit-Css-Utilities-Effects|Effects]]
-  * [[Docs-Ui-kit-Css-Utilities-Flex-classes|Flex Classes]]
-  * [[Docs-Ui-kit-Css-Utilities-Float|Float, Clear, Isolation & Box Sizing]]
-  * [[Docs-Ui-kit-Css-Utilities-Font-family|Font Family]]
-  * [[Docs-Ui-kit-Css-Utilities-Gap|Gap]]
-  * [[Docs-Ui-kit-Css-Utilities-Grid-classes|Grid Classes]]
-  * [[Docs-Ui-kit-Css-Utilities-Interactivity|Interactivity]]
-  * [[Docs-Ui-kit-Css-Utilities-Line-height|Line Height & Letter Spacing]]
-  * [[Docs-Ui-kit-Css-Utilities-List-style|List Style]]
-  * [[Docs-Ui-kit-Css-Utilities-Margin|Margin]]
-  * [[Docs-Ui-kit-Css-Utilities-Object|Object Fit & Position]]
-  * [[Docs-Ui-kit-Css-Utilities-Overflow-direction|Overflow Direction]]
-  * [[Docs-Ui-kit-Css-Utilities-Padding|Padding]]
-  * [[Docs-Ui-kit-Css-Utilities-Position-values|Position Values]]
-  * [[Docs-Ui-kit-Css-Utilities-Tables|Tables]]
-  * [[Docs-Ui-kit-Css-Utilities-Text-decoration|Text Decoration & Overflow]]
-  * [[Docs-Ui-kit-Css-Utilities-Text-transform|Text Transform]]
-  * [[Docs-Ui-kit-Css-Utilities-Typography|Typography]]
-  * [[Docs-Ui-kit-Css-Utilities-Visibility|Visibility]]
-  * [[Docs-Ui-kit-Hyperui|HyperUI]]
-  * [[Docs-Ui-kit-index|UI Kit]]
-  * [[Docs-Ui-kit-Inventory|Inventory]]
-  * [[Docs-Ui-kit-Llm-files|LLM files]]
-  * [[Docs-Ui-kit-Roadmap|Roadmap]]
+  * [Architecture](Docs-Ui-kit-Architecture)
+  * [Alert](Docs-Ui-kit-Components-Alert)
+  * [Badge](Docs-Ui-kit-Components-Badge)
+  * [Button](Docs-Ui-kit-Components-Button)
+  * [Card](Docs-Ui-kit-Components-Card)
+  * [Input](Docs-Ui-kit-Components-Input)
+  * [@apply](Docs-Ui-kit-Css-Core-Apply)
+  * [Breakpoints](Docs-Ui-kit-Css-Core-Breakpoints)
+  * [Colors](Docs-Ui-kit-Css-Core-Colors)
+  * [Dark Mode](Docs-Ui-kit-Css-Core-Dark-mode)
+  * [Design Tokens](Docs-Ui-kit-Css-Core-Tokens)
+  * [Getting Started](Docs-Ui-kit-Css-Getting-started)
+  * [KatanaKit CSS](Docs-Ui-kit-Css-index)
+  * [Flexbox](Docs-Ui-kit-Css-Mixins-Flex)
+  * [Grid](Docs-Ui-kit-Css-Mixins-Grid)
+  * [API Reference](Docs-Ui-kit-Css-Reference-Api-reference)
+  * [Architecture](Docs-Ui-kit-Css-Reference-Architecture)
+  * [Functions](Docs-Ui-kit-Css-Reference-Functions)
+  * [Aspect Ratio](Docs-Ui-kit-Css-Utilities-Aspect-ratio)
+  * [Border Style](Docs-Ui-kit-Css-Utilities-Border-style)
+  * [Extended Colors](Docs-Ui-kit-Css-Utilities-Colors-extended)
+  * [Container](Docs-Ui-kit-Css-Utilities-Container)
+  * [Cursor](Docs-Ui-kit-Css-Utilities-Cursor)
+  * [Display](Docs-Ui-kit-Css-Utilities-Display)
+  * [Effects](Docs-Ui-kit-Css-Utilities-Effects)
+  * [Flex Classes](Docs-Ui-kit-Css-Utilities-Flex-classes)
+  * [Float, Clear, Isolation & Box Sizing](Docs-Ui-kit-Css-Utilities-Float)
+  * [Font Family](Docs-Ui-kit-Css-Utilities-Font-family)
+  * [Gap](Docs-Ui-kit-Css-Utilities-Gap)
+  * [Grid Classes](Docs-Ui-kit-Css-Utilities-Grid-classes)
+  * [Interactivity](Docs-Ui-kit-Css-Utilities-Interactivity)
+  * [Line Height & Letter Spacing](Docs-Ui-kit-Css-Utilities-Line-height)
+  * [List Style](Docs-Ui-kit-Css-Utilities-List-style)
+  * [Margin](Docs-Ui-kit-Css-Utilities-Margin)
+  * [Object Fit & Position](Docs-Ui-kit-Css-Utilities-Object)
+  * [Overflow Direction](Docs-Ui-kit-Css-Utilities-Overflow-direction)
+  * [Padding](Docs-Ui-kit-Css-Utilities-Padding)
+  * [Position Values](Docs-Ui-kit-Css-Utilities-Position-values)
+  * [Tables](Docs-Ui-kit-Css-Utilities-Tables)
+  * [Text Decoration & Overflow](Docs-Ui-kit-Css-Utilities-Text-decoration)
+  * [Text Transform](Docs-Ui-kit-Css-Utilities-Text-transform)
+  * [Typography](Docs-Ui-kit-Css-Utilities-Typography)
+  * [Visibility](Docs-Ui-kit-Css-Utilities-Visibility)
+  * [HyperUI](Docs-Ui-kit-Hyperui)
+  * [UI Kit](Docs-Ui-kit-index)
+  * [Inventory](Docs-Ui-kit-Inventory)
+  * [LLM files](Docs-Ui-kit-Llm-files)
+  * [Roadmap](Docs-Ui-kit-Roadmap)
 
 * **Examples and packages**
-  * [[Examples-Assistant-README|Kitt digital assistant (generic demo)]]
-  * [[Examples-Assistant-Knowledge-base|Knowledge base]]
-  * [[Examples-Query-README|Query examples]]
-  * [[Examples-Seed-README|Seed data example]]
-  * [[Packages-Ui-README|@katanakit/ui]]
+  * [Kitt digital assistant (generic demo)](Examples-Assistant-README)
+  * [Knowledge base](Examples-Assistant-Knowledge-base)
+  * [Query examples](Examples-Query-README)
+  * [Seed data example](Examples-Seed-README)
+  * [@katanakit/ui](Packages-Ui-README)

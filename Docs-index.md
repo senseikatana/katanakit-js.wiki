@@ -1,28 +1,12 @@
-# KatanaKit
+# Documentation
 
-## Quick start
+Browse the KatanaKit guides, tutorials, design notes and UI Kit references.
 
-```ts
-import { defineApiConfig, useGetApi, useLogger } from "katanakit-js";
+- [Getting Started](Docs-Guides-Getting-started)
+- [First API Client Tutorial](Docs-Tutorials-First-api-client)
+- [Services](Docs-Guides-Services-index)
+- [Architecture](Docs-Guides-Architecture)
+- [Explanation and decisions](Docs-Explanation-index)
+- [UI Kit](Docs-Ui-kit-index)
 
-useLogger("boot");
-
-// Register your APIs once
-defineApiConfig({
-  pokeapi: {
-    baseUri: "https://pokeapi.co/api/v2",
-    endpoints: { pokemonById: "/pokemon/:id/" },
-  },
-});
-
-// Fetch with Safe Result — no try/catch needed for HTTP failures
-const result = await useGetApi<{ name: string }>("pokeapi", "pokemonById", {
-  params: { id: 25 },
-});
-
-if (result.ok) {
-  console.log(result.data.name); // "pikachu"
-} else {
-  console.error(result.error.message);
-}
-```
+The complete documentation site and generated API reference are available at [docs.senseikatana.com](https://docs.senseikatana.com/).

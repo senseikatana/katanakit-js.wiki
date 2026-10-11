@@ -204,11 +204,11 @@ Importing that file registers the config, and the default export carries both
 halves: the declared config under `api.config` and your methods directly on the
 facade. Inside a method, `this.config` is the same object.
 
-> [!WARNING]
-> **Use `function`, not an arrow**
->
-> Arrow functions have no `this` of their own, so `this.config` inside an arrow
-> is `undefined`. The compiler catches it — write `async function () { … }`.
+::: warning Use `function`, not an arrow
+Arrow functions have no `this` of their own, so `this.config` inside an arrow
+is `undefined`. The compiler catches it — write `async function () { … }`.
+:::
+
 | Service | Import | Methods on the facade |
 |---------|--------|----------------------|
 | API registry | `defineApiConfig` | yes |

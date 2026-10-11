@@ -59,39 +59,6 @@ A component that follows a prop change, shares the cache with any other
 `["pokemon", id]` observer, and refreshes the entry through the client:
 
 ```vue
-<script setup lang="ts">
-import { computed } from "vue";
-import { defineApiConfig, useGetApi } from "katanakit-js";
-import { useQuery, useQueryClient, useSafeQueryFn } from "katanakit-js/adapters/vue";
-
-defineApiConfig({
-  pokeapi: {
-    baseUri: "https://pokeapi.co/api/v2",
-    endpoints: { pokemonById: "/pokemon/:id/" },
-  },
-});
-
-interface Pokemon {
-  id: number;
-  name: string;
-}
-
-const props = defineProps<{ id: number }>();
-
-const query = useQuery(
-  computed(() => ({
-    queryKey: ["pokemon", props.id],
-    queryFn: useSafeQueryFn(() =>
-      useGetApi<Pokemon>("pokeapi", "pokemonById", { params: { id: props.id } }),
-    ),
-    staleTime: 60_000,
-  })),
-);
-
-const qc = useQueryClient();
-const refresh = () => qc.invalidateQueries({ queryKey: ["pokemon"] });
-</script>
-
 <template>
   <p v-if="query.isPending">Loading…</p>
   <p v-else-if="query.isError" role="alert">{{ query.error?.message }}</p>
@@ -275,23 +242,6 @@ Edge cases worth knowing:
   it from plain scripts.
 
 ```vue
-<script setup lang="ts">
-import { computed } from "vue";
-import { useGetApi } from "katanakit-js";
-import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/vue";
-
-const props = defineProps<{ id: number }>();
-
-const query = useQuery(
-  computed(() => ({
-    queryKey: ["pokemon", props.id],
-    queryFn: useSafeQueryFn(() =>
-      useGetApi<{ name: string }>("pokeapi", "pokemonById", { params: { id: props.id } }),
-    ),
-  })),
-);
-</script>
-
 <template>
   <span v-if="query.isPending">Loading…</span>
   <span v-else-if="query.isError">{{ query.error?.message }}</span>
@@ -361,18 +311,6 @@ Edge cases worth knowing:
   `onScopeDispose()` when a scope owns the composable.
 
 ```vue
-<script setup lang="ts">
-import { usePost } from "katanakit-js";
-import { useMutation, useQueryClient } from "katanakit-js/adapters/vue";
-
-const qc = useQueryClient();
-
-const create = useMutation({
-  mutationFn: (name: string) => usePost<{ id: number; name: string }>("api", "createUser", { name }),
-  onSuccess: () => qc.invalidateQueries({ queryKey: ["users"] }),
-});
-</script>
-
 <template>
   <button :disabled="create.isPending" @click="create.mutate('Ada')">Create</button>
   <p v-if="create.isError">{{ create.error?.message }}</p>
@@ -448,19 +386,6 @@ Behavior details:
   paint needs data.
 
 ```vue
-<script setup lang="ts">
-import { computed } from "vue";
-import { useRequest } from "katanakit-js/adapters/vue";
-
-const props = defineProps<{ id: number }>();
-
-const { data, error, loading, refetch } = useRequest<{ name: string }>(
-  "pokeapi",
-  "pokemonById",
-  computed(() => ({ params: { id: props.id } })),
-);
-</script>
-
 <template>
   <p v-if="loading">Loading…</p>
   <p v-else-if="error">{{ error.message }}</p>
@@ -478,12 +403,12 @@ does not collapse back into a spinner.
 
 ### useKatanaFetch
 
-> [!WARNING]
-> **Deprecated**
->
-> `useKatanaFetch` is an alias of [`useRequest`](#userequestapiname-endpointname-options),
-> renamed for brevity. It remains exported for backwards compatibility and is
-> scheduled for removal in the next major.
+::: warning Deprecated
+`useKatanaFetch` is an alias of [`useRequest`](#userequestapiname-endpointname-options),
+renamed for brevity. It remains exported for backwards compatibility and is
+scheduled for removal in the next major.
+:::
+
 ```ts
 import { useKatanaFetch } from "katanakit-js/adapters/vue";
 

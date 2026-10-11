@@ -1,5 +1,3 @@
-# Framework Adapters
-
 KatanaKit ships first-class adapters for the major front-end frameworks. They wrap the same core [`QueryClient`](Docs-Guides-Query-client) and Safe Result pattern, but expose it with each framework's native reactivity:
 
 - **React** — hooks with `useState` / `useEffect` (`katanakit-js/adapters/react`)
@@ -13,6 +11,9 @@ Every UI adapter exposes the same surface: `useQuery`, `useMutation`, `useReques
 
 ## useQuery
 
+::: code-group
+
+```tsx [React]
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/react";
 import { useGetApi, defineApiConfig } from "katanakit-js";
 
@@ -91,12 +92,17 @@ export class PokemonComponent {
 }
 ```
 
+:::
+
 The Angular adapter must be called inside an injection context (component field initializer, constructor, or service) so it can auto-cleanup via `DestroyRef`.
 
 ## useMutation
 
 Mutations are not cached — they execute and report their state. Call `mutate(variables)` and read the result:
 
+::: code-group
+
+```tsx [React]
 import { useMutation, useQueryClient } from "katanakit-js/adapters/react";
 import { usePost } from "katanakit-js";
 
@@ -155,6 +161,8 @@ export class CreateUserComponent {
   });
 }
 ```
+
+:::
 
 ## useRequest
 

@@ -1,5 +1,3 @@
-# Roadmap
-
 A living list of what is planned for KatanaKit (`katanakit-js`). Contributions
 are welcome — pick something and open a pull request.
 

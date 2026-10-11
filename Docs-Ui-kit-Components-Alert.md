@@ -43,32 +43,7 @@ useAlert({
 | `dismissible` | `boolean`                                     | `false`  | Adds the accessible close button.       |
 | `onDismiss`   | `() => void`                                  | —        | Called after the alert is removed.      |
 
-> [!NOTE]
-> **SSR**
->
-> The factory needs a DOM. On the server use `useAlertClass()` and render the
-> markup yourself — the classes are stable strings.
-<script setup lang="ts">
-import { onMounted, ref } from "vue";
-
-import { useAlert } from "@katanakit/ui";
-
-const alerts = ref<HTMLElement>();
-const dismissible = ref<HTMLElement>();
-
-onMounted(() => {
-	alerts.value?.append(
-		useAlert({ variant: "info", title: "Heads up", message: "Deploy starts in 10 minutes." }),
-		useAlert({ variant: "success", message: "Backup finished." }),
-		useAlert({ variant: "warning", message: "Quota at 90%." }),
-		useAlert({ variant: "danger", title: "Build failed", message: "Check the logs." }),
-	);
-	dismissible.value?.append(
-		useAlert({
-			variant: "info",
-			message: "This one can be dismissed.",
-			dismissible: true,
-		}),
-	);
-});
-</script>
+::: info SSR
+The factory needs a DOM. On the server use `useAlertClass()` and render the
+markup yourself — the classes are stable strings.
+:::

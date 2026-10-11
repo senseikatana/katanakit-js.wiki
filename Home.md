@@ -8,6 +8,8 @@ optional framework integrations on separate package entry points.
 [Documentation](Docs-index) ·
 [Getting started](Docs-Guides-Getting-started) ·
 [API reference](https://docs.senseikatana.com/api/) ·
+[Changelog](https://docs.senseikatana.com/changelog) ·
+[Release history](https://github.com/senseikatana/katanakit-js/blob/main/CHANGELOG.md) ·
 [Examples](https://github.com/senseikatana/katanakit-js/tree/main/examples)
 
 ## Install
@@ -28,20 +30,20 @@ CDN usage, package entry points, and integration requirements.
 import { defineApiConfig, useGetApi } from "katanakit-js";
 
 defineApiConfig({
-  pokeapi: {
-    baseUri: "https://pokeapi.co/api/v2",
-    endpoints: { pokemonById: "/pokemon/:id/" },
-  },
+	pokeapi: {
+		baseUri: "https://pokeapi.co/api/v2",
+		endpoints: { pokemonById: "/pokemon/:id/" },
+	},
 });
 
 const result = await useGetApi<{ name: string }>("pokeapi", "pokemonById", {
-  params: { id: 25 },
+	params: { id: 25 },
 });
 
 if (result.ok) {
-  console.log(result.data.name); // "pikachu"
+	console.log(result.data.name); // "pikachu"
 } else {
-  console.error(result.error.message);
+	console.error(result.error.message);
 }
 ```
 
@@ -66,13 +68,23 @@ setup and usage details.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/senseikatana/katanakit-js/blob/main/CONTRIBUTING.md) for development instructions.
-To report a vulnerability, follow [SECURITY.md](https://github.com/senseikatana/katanakit-js/blob/main/SECURITY.md).
+Contributions are welcome. Start by checking the
+[documentation](Docs-index) and
+[open issues](https://github.com/senseikatana/katanakit-js/issues), then:
+
+```bash
+git clone https://github.com/senseikatana/katanakit-js.git
+cd katanakit-js
+git checkout dev
+bun install
+bun run check
+```
+
+Keep changes focused, add or update tests, and update the relevant docs with
+public API changes. Read the full [contribution guide](https://github.com/senseikatana/katanakit-js/blob/main/CONTRIBUTING.md) for
+architecture, coding conventions, docs, and release workflow. To report a
+vulnerability, follow [SECURITY.md](https://github.com/senseikatana/katanakit-js/blob/main/SECURITY.md).
 
 ## License
 
 MIT
-
----
-
-**Browse the Wiki:** [[Docs-index|Documentation]] · [[Docs-Guides-Getting-started|Getting Started]] · [[Docs-Tutorials-First-api-client|First API Client Tutorial]]

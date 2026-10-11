@@ -41,32 +41,7 @@ useButton({ label: "Disabled", disabled: true });
 | `disabled` | `boolean`                                        | `false`     | Native disabled state.                              |
 | `onClick`  | `(event: MouseEvent) => void`                     | —           | Attached with `addEventListener`.                   |
 
-> [!NOTE]
-> **SSR**
->
-> The factories need a DOM. On the server use `useButtonClass()` and render the
-> markup yourself — the classes are stable strings.
-<script setup lang="ts">
-import { onMounted, ref } from "vue";
-
-import { useButton } from "@katanakit/ui";
-
-const variants = ref<HTMLElement>();
-const states = ref<HTMLElement>();
-
-onMounted(() => {
-	variants.value?.append(
-		useButton({ label: "Primary" }),
-		useButton({ label: "Secondary", variant: "secondary" }),
-		useButton({ label: "Ghost", variant: "ghost" }),
-		useButton({ label: "Danger", variant: "danger" }),
-	);
-	states.value?.append(
-		useButton({ label: "Small", size: "sm" }),
-		useButton({ label: "Medium" }),
-		useButton({ label: "Large", size: "lg" }),
-		useButton({ label: "Loading", loading: true }),
-		useButton({ label: "Disabled", disabled: true }),
-	);
-});
-</script>
+::: info SSR
+The factories need a DOM. On the server use `useButtonClass()` and render the
+markup yourself — the classes are stable strings.
+:::

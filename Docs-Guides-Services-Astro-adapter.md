@@ -27,14 +27,14 @@ import { useAstroPathsFrom } from "katanakit-js/adapters/astro";
 import { useSeoMeta, siteConfig } from "katanakit-js";
 ```
 
-> [!TIP]
-> **Import paths**
->
-> The path, collection, pagination and RSS helpers are **only** published on
-> `katanakit-js/adapters/astro`. The SEO helpers that the adapter re-exports are
-> the same framework-agnostic functions documented under
-> [SEO](Docs-Guides-Services-Seo), and they are also importable from
-> `katanakit-js`.
+::: tip Import paths
+The path, collection, pagination and RSS helpers are **only** published on
+`katanakit-js/adapters/astro`. The SEO helpers that the adapter re-exports are
+the same framework-agnostic functions documented under
+[SEO](Docs-Guides-Services-Seo), and they are also importable from
+`katanakit-js`.
+:::
+
 The adapter declares **no Astro peer dependency**: it has zero Astro imports at
 runtime and only types itself against the contract Astro calls — the
 `getStaticPaths()` return shape and an endpoint `GET` handler returning a

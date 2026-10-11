@@ -1,5 +1,3 @@
-# Query Client
-
 KatanaKit bundles [TanStack Query Core](https://tanstack.com/query) as a dependency — you install `katanakit-js` and the engine comes with it, no extra install. KatanaKit re-exports the full `@tanstack/query-core` API and adds:
 
 - **Framework bindings** (`useQuery` / `useMutation`) for React, Vue, Solid, Svelte and Angular, returning TanStack's native result object (`isPending`, `isFetching`, `isSuccess`, `isError`, `data`, `error`, `status`, `refetch`, …).
@@ -92,6 +90,9 @@ The returned object is TanStack's native `QueryObserverResult`:
 
 Use `isPending` for "no data yet" and `isFetching` for "a background refetch is running" — that's what makes stale-while-revalidate work without blanking your UI.
 
+::: code-group
+
+```tsx [React]
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/react";
 
 const query = useQuery({
@@ -141,10 +142,15 @@ readonly query = useQuery({
 // query.data(), query.isPending(), query.isError()… (signals)
 ```
 
+:::
+
 ## useMutation
 
 Mutations run a `mutationFn` and expose `isPending`, `data`, `error`, `mutate`, `reset`:
 
+::: code-group
+
+```tsx [React]
 import { useMutation, useQueryClient } from "katanakit-js/adapters/react";
 import { usePost } from "katanakit-js";
 
@@ -198,6 +204,8 @@ readonly mutation = useMutation({
   onSuccess: () => this.qc.invalidateQueries({ queryKey: ["users"] }),
 });
 ```
+
+:::
 
 ## Framework-free (vanilla TS)
 

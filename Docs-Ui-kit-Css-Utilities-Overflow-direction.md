@@ -45,9 +45,9 @@ Control overflow behavior independently on the horizontal (x) and vertical (y) a
 | `.overflow-x-auto` | auto | (unchanged) |
 | `.overflow-y-hidden` | (unchanged) | hidden |
 
-> [!TIP]
-> **Use directional overflow utilities when you need different behavior on each axis, e.g., horizontal scrolling for a wide table while keeping vertical overflow visible.**
->
+::: tip
+Use directional overflow utilities when you need different behavior on each axis, e.g., horizontal scrolling for a wide table while keeping vertical overflow visible.
+:::
 
 ## SCSS Source
 

@@ -25,23 +25,7 @@ grid.append(
 | `footer`   | `string`              | —       | Renders `.kk-card__footer`.               |
 | `elevated` | `boolean`             | `false` | Replaces the border with a shadow.        |
 
-> [!NOTE]
-> **Composition**
->
-> Cards are plain containers: put any node (table, form, chart) in `children`.
-> The kit never owns the data — bind it to Safe Results from `katanakit-js`.
-<script setup lang="ts">
-import { onMounted, ref } from "vue";
-
-import { useCard } from "@katanakit/ui";
-
-const cards = ref<HTMLElement>();
-
-onMounted(() => {
-	cards.value?.append(
-		useCard({ title: "Revenue", children: ["$12,400"], footer: "Updated 5 min ago" }),
-		useCard({ title: "Churn", children: ["2.1%"], elevated: true }),
-		useCard({ title: "Open tickets", children: ["18"] }),
-	);
-});
-</script>
+::: info Composition
+Cards are plain containers: put any node (table, form, chart) in `children`.
+The kit never owns the data — bind it to Safe Results from `katanakit-js`.
+:::
