@@ -2,8 +2,8 @@
 
 ::: warning Status
 
-**Foundations available.** The first components (button, input, card, badge, alert)
-live in the private `packages/ui` workspace (`@katanakit/ui`) and are styled with
+**Foundations available.** The first components (button, input, card, badge, alert,
+toast <span class="vp-new-badge">new</span>) live in the private `packages/ui` workspace (`@katanakit/ui`) and are styled with
 the [SCSS framework](Docs-Ui-kit-Css-index) vendored in `katanakit-js` (`scss/`). The package is **not published to npm yet** — inside
 this repo you import it by name, outside it you cannot install it. The rest of the kit
 is still planned; the name **Katana UI** is provisional.
@@ -17,22 +17,26 @@ API reference.
 ## Install and styles
 
 Import the stylesheet once (it ships the full vendored framework, dark-theme
-tokens and the `.kk-*` component classes) before using any factory:
+tokens and the `.*` component classes) before using any factory:
 
 ```ts
 import "@katanakit/ui/styles.css";
-import { useButton, useInput, useCard, useBadge, useAlert } from "@katanakit/ui";
+import { useButton, useInput, useCard, useBadge, useAlert, toast } from "@katanakit/ui";
 
 document.body.append(
 	useButton({ label: "Save" }),
 	useInput({ label: "Email", type: "email" }).root,
 );
+
+toast.success("Saved.");
 ```
 
 Every snippet below assumes that CSS import — without it the components render as
-unstyled markup. Dark mode follows the KatanaKit contract: set
-`data-theme="dark"` on the root element (the `ThemeService` in `katanakit-js`
-owns that attribute).
+unstyled markup. Component classes are unprefixed (`.btn`, `.card`, `.toast`, …) and
+live inside `@layer katana`, so they never win an import-order accident against
+another framework — see [Architecture](Docs-Ui-kit-Architecture#why-unprefixed-and-why-layer-katana).
+Dark mode follows the KatanaKit contract: set `data-theme="dark"` on the root
+element (the `ThemeService` in `katanakit-js` owns that attribute).
 
 Katana UI is the planned UI kit for KatanaKit: design tokens, headless primitives,
 components, blocks, layouts and full application pages that reuse the toolkit's core
@@ -90,8 +94,9 @@ the same primitives the toolkit already guarantees.
 
 ## Read next
 
-- [Components](Docs-Ui-kit-Components-Button) — button, input, card, badge and alert foundations.
+- [Components](Docs-Ui-kit-Components-Button) — button, input, card, badge, alert and toast foundations.
 - [SCSS framework](Docs-Ui-kit-Css-index) — the framework behind the kit (vendored from `katanakit-css@0.12.5`): tokens, utilities, mixins and API reference.
+- [Testing](Docs-Ui-kit-Testing) — the two suites that cover the kit, and what only a browser can prove.
 - [Architecture](Docs-Ui-kit-Architecture) — layers, theming, distribution and patterns.
 - [Inventory](Docs-Ui-kit-Inventory) — every planned page, block, layout and interaction.
 - [LLM files](Docs-Ui-kit-Llm-files) — machine-readable artifacts for AI agents.

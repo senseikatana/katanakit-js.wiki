@@ -71,6 +71,7 @@
   * [Button](Docs-Ui-kit-Components-Button)
   * [Card](Docs-Ui-kit-Components-Card)
   * [Input](Docs-Ui-kit-Components-Input)
+  * [Toast](Docs-Ui-kit-Components-Toast)
   * [@apply](Docs-Ui-kit-Css-Core-Apply)
   * [Breakpoints](Docs-Ui-kit-Css-Core-Breakpoints)
   * [Colors](Docs-Ui-kit-Css-Core-Colors)
@@ -113,6 +114,7 @@
   * [Inventory](Docs-Ui-kit-Inventory)
   * [LLM files](Docs-Ui-kit-Llm-files)
   * [Roadmap](Docs-Ui-kit-Roadmap)
+  * [Testing](Docs-Ui-kit-Testing)
 
 * **Examples and packages**
   * [Kitt digital assistant (generic demo)](Examples-Assistant-README)
