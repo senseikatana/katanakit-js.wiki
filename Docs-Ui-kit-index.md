@@ -3,7 +3,7 @@
 ::: warning Status
 
 **Foundations available.** The first components (button, input, card, badge, alert,
-toast <span class="vp-new-badge">new</span>) live in the private `packages/ui` workspace (`@katanakit/ui`) and are styled with
+toast, tabs, select, modal <span class="vp-new-badge">new</span>) live in the private `packages/ui` workspace (`@katanakit/ui`) and are styled with
 the [SCSS framework](Docs-Ui-kit-Css-index) vendored in `katanakit-js` (`scss/`). The package is **not published to npm yet** — inside
 this repo you import it by name, outside it you cannot install it. The rest of the kit
 is still planned; the name **Katana UI** is provisional.
