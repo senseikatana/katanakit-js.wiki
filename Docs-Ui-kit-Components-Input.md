@@ -30,12 +30,32 @@ form.append(root);
 useInput({ label: "Email", type: "email", error: "Enter a valid email." });
 ```
 
-<ComponentContract
-	name="Input"
-	root="field"
-	pure="inputClass"
-	factory="useInput"
-/>
+## Contract
+
+Every component in the kit follows one shape. Pure builders return a class string and
+touch nothing; factories build a DOM element and need a browser.
+
+| Surface | Import | Needs a DOM |
+| ------- | ------ | ----------- |
+| Pure class builder | `inputClass` | No — safe during SSR |
+| Element factory | `useInput` | Yes — throws with a pointer to the pure surface |
+
+```ts
+// Server and templates — pure
+<div class={inputClass({ /* … */ })}></div>
+
+// Browser — imperative
+document.body.append(useInput({ /* … */ }));
+```
+
+**Class names are unprefixed.** The root class is `field`, not `kk-field`, and every
+component rule is wrapped in `@layer katana`.
+
+That matters because these names collide 1:1 with [daisyUI](https://daisyui.com/components/).
+Unlayered CSS always beats layered CSS regardless of specificity or import order, so
+loading both is deterministic instead of "whoever came last". See
+[why](Docs-Ui-kit-Architecture#why-unprefixed-and-why-layer-katana).
+
 
 ## Options
 
@@ -52,8 +72,8 @@ useInput({ label: "Email", type: "email", error: "Enter a valid email." });
 | `disabled`    | `boolean`                                                  | `false`  | Native disabled state.                        |
 | `onInput`     | `(value: string) => void`                                  | —        | Fired on every `input` event.                 |
 
-::: tip Validation
-Pair the field with `useValidate()` from `katanakit-js`: run the Safe Result
-and pass `error.issues[0].message` to `useInput` — or rebuild the field when
-the state changes.
-:::
+> [!TIP]
+> **Validation**
+> Pair the field with `useValidate()` from `katanakit-js`: run the Safe Result
+> and pass `error.issues[0].message` to `useInput` — or rebuild the field when
+> the state changes.

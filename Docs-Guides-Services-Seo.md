@@ -134,7 +134,7 @@ in a module-level pointer, so there are no import side effects.
 | `seo.canonical` | `boolean` | When `true` (the demo default), emits `<link rel="canonical">` from the resolved page URL even without an explicit `canonical`. |
 | `seo.openGraph` | `boolean` | When `false`, strips every `og:*` and `article:*` tag from the result. |
 | `seo.twitterCard` | `boolean` | Enables Twitter/X card tags; card size defaults to large-image when a share image exists. |
-| `seo.jsonLd` | `boolean` | When `true`, appends a JSON-LD `<script>` (`WebSite` or `Article`). |
+| `seo.jsonLd` | `boolean` | When `true`, appends a JSON-LD `` (`WebSite` or `Article`). |
 | `nav` | `Array?` | Optional `{ label, href, external }` list. Copied to the result untouched, so layout components can read navigation from the same object. |
 
 ### useSeoMetaConfig()
@@ -197,18 +197,16 @@ The first object can also override site fields per key (`site`, `siteTitle`,
 `lang`, `rss`, `seo`, `nav`); anything omitted falls back to the second
 argument, and then to the bundled demo defaults.
 
-::: warning `SiteConfig` is fail-fast: `seo` and `rss` are required
-
-`UseSeoMetaOptions` accepts partial `seo` / `rss` because the defaults fill the
-gaps — but a full `SiteConfig` (your registered config or the `defaults` you
-pass to `useSeoMeta`) must include complete `seo` and `rss` blocks.
-`defineSeoMetaConfig`, `useSeoTag`, `useGenerateMetaTags`, `useHeadTags`,
-`useRssHeadLink` and the `useSeoMeta` defaults throw
-`[Seo] SiteConfig.seo is required (caller)` /
-`[Seo] SiteConfig.rss is required (caller)` instead of crashing later with
-`Cannot read properties of undefined`.
-
-:::
+> [!WARNING]
+> **`SiteConfig` is fail-fast: `seo` and `rss` are required**
+> `UseSeoMetaOptions` accepts partial `seo` / `rss` because the defaults fill the
+> gaps — but a full `SiteConfig` (your registered config or the `defaults` you
+> pass to `useSeoMeta`) must include complete `seo` and `rss` blocks.
+> `defineSeoMetaConfig`, `useSeoTag`, `useGenerateMetaTags`, `useHeadTags`,
+> `useRssHeadLink` and the `useSeoMeta` defaults throw
+> `[Seo] SiteConfig.seo is required (caller)` /
+> `[Seo] SiteConfig.rss is required (caller)` instead of crashing later with
+> `Cannot read properties of undefined`.
 
 ```ts
 import { siteConfig, type SiteConfig } from "katanakit-js";
@@ -370,7 +368,7 @@ useSeoMeta({
 #### Article pages and JSON-LD
 
 When `seo.jsonLd` is enabled, `useSeoMeta` appends a
-`<script type="application/ld+json">` node built from the resolved fields:
+`` node built from the resolved fields:
 `Article` for `ogType: "article"` (headline, description, author, publisher,
 dates, image and `mainEntityOfPage`), `WebSite` otherwise. The serialized JSON
 escapes `<`, `>` and `&` so it cannot break out of the script element.

@@ -69,13 +69,13 @@ Three rules that are easy to get wrong:
   reach the registry. Boolean flags stay on `config` for your methods to read,
   and anything else throws a typed error instead of registering garbage.
 
-::: warning The `useInit*` aliases are deprecated, not removed
-They still compile, so 5.x code runs unchanged on 6.x — but they are no longer
-the documented API, and their "not configured" errors now point at the
-`define*Config` replacement. Plan to move before v7, when the aliases go away.
-The same `@deprecated` marks are on `IFetchApiManager`, `INotionService` and
-`IWordPressService`.
-:::
+> [!WARNING]
+> **The `useInit*` aliases are deprecated, not removed**
+> They still compile, so 5.x code runs unchanged on 6.x — but they are no longer
+> the documented API, and their "not configured" errors now point at the
+> `define*Config` replacement. Plan to move before v7, when the aliases go away.
+> The same `@deprecated` marks are on `IFetchApiManager`, `INotionService` and
+> `IWordPressService`.
 
 ### `useInitDummyJson()` removed (6.0.2)
 

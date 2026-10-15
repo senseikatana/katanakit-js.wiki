@@ -21,19 +21,19 @@ for types and runtime boundaries, not a second HTTP facade. `defineApiConfig()`
 still comes from `katanakit-js`, and every `useGetApi()` / `usePost()` call in a
 server route is a direct core call.
 
-::: warning Server-only vs client-safe
-`nuxt.service.ts` imports `node:module` at the top level to detect H3. Treat
-`useUnwrap()`, `useSafeResponse()` and `useEventResponse()` as **server-only**.
-The watcher module is client-safe and SSR-safe; client-only code can also
-import it from `katanakit-js/adapters/vue`, which has no Node dependency.
-:::
+> [!WARNING]
+> **Server-only vs client-safe**
+> `nuxt.service.ts` imports `node:module` at the top level to detect H3. Treat
+> `useUnwrap()`, `useSafeResponse()` and `useEventResponse()` as **server-only**.
+> The watcher module is client-safe and SSR-safe; client-only code can also
+> import it from `katanakit-js/adapters/vue`, which has no Node dependency.
 
-::: tip h3 is detected, not required
-KatanaKit does not declare `h3` as a dependency. `useUnwrap()` resolves it
-lazily from the host app and caches the result for the process lifetime. In a
-Nuxt project H3 is already present; elsewhere the helper falls back to a
-branded plain `Error` (see [`useUnwrap()`](#useunwrapresult-context)).
-:::
+> [!TIP]
+> **h3 is detected, not required**
+> KatanaKit does not declare `h3` as a dependency. `useUnwrap()` resolves it
+> lazily from the host app and caches the result for the process lifetime. In a
+> Nuxt project H3 is already present; elsewhere the helper falls back to a
+> branded plain `Error` (see [`useUnwrap()`](#useunwrapresult-context)).
 
 ## Quick example
 
@@ -342,7 +342,53 @@ The complete public surface of `katanakit-js/adapters/nuxt` is:
 | `useKatanaWatch`   | function          | client + SSR | Vue `watch` with `deep: true` by default.                      |
 | `useWatch`         | constant alias    | client + SSR | The same function reference as `useKatanaWatch`.               |
 
-For reactive GETs inside ````
+For reactive GETs inside ``, pair the core client with the Vue
+adapter's `useRequest`, or call `useGetApi()` in an event handler — both are
+outside this subpath on purpose.
+
+## Query/watch integration
+
+The watcher half of the adapter is a straight re-export of the Vue adapter's
+watcher. It exists so Nuxt code has one import path for everything KatanaKit
+related, and it adds no Nuxt-specific behavior: same signature, same defaults,
+same SSR safety.
+
+### useKatanaWatch(source, callback, options?)
+
+Thin wrapper around Vue's `watch` with `deep: true` as the default, so nested
+mutations on refs and reactive objects re-trigger the callback without extra
+configuration. It accepts the same source shapes as native `watch`: a ref, a
+reactive object, a getter function, or an array of those.
+
+**Parameters**
+
+| Name       | Type                                            | Default | Description                                                                                      |
+| ---------- | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------ |
+| `source`   | `WatchSource<T> \| Array<WatchSource<unknown>>` | —       | Native `watch` source (ref, reactive object, getter, or array).                                  |
+| `callback` | `WatchCallback<T, T \| undefined>`              | —       | Native `watch` callback. Sync or async, `(newValue, oldValue)` or no args; `oldValue` can be `undefined` on the first call. |
+| `options`  | `WatchOptions`                                  | `{}`    | Native `watch` options forwarded verbatim. `deep` defaults to `true` but can be overridden.       |
+
+**Returns** — `WatchStopHandle`: calling it tears the watcher down. When the
+composable runs inside a component's `setup`, the handle is also registered with
+`onUnmounted`, so cleanup is automatic; outside a component instance you own the
+teardown.
+
+The module touches no DOM APIs, so it is SSR-safe. It only reads the optional
+`vue` peer dependency, which every Nuxt app already provides.
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { useKatanaWatch } from "katanakit-js/adapters/nuxt";
+
+const draft = ref({ title: "", body: "" });
+
+// deep: true by default — editing any nested field fires the callback
+useKatanaWatch(draft, (next, previous) => {
+  if (next.title !== previous?.title) scheduleAutosave(next);
+});
+</script>
+```
 
 **Real use case** — live validation of a nested form model. Because the watcher
 is deep by default, you do not have to rebuild the source expression for every
@@ -382,6 +428,17 @@ unchanged. The long name is the safer choice when a file also imports a
 framework-level watcher and you want the origin to be obvious at a glance.
 
 ```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { useWatch } from "katanakit-js/adapters/nuxt";
+
+const query = ref({ text: "", page: 1 });
+
+useWatch(query, (next, previous) => {
+  if (next.text !== previous?.text) next.page = 1; // reset pagination on search
+  track("filter-changed", next);
+});
+</script>
 ```
 
 **Real use case** — resetting dependent state in one place. Instead of wiring

@@ -114,11 +114,11 @@ that read `this.config`; components only import the methods.
 
 ### useInit(apisConfig) / useInitApis(apisConfig)
 
-::: warning Deprecated
-Both are deprecated in favor of [`defineApiConfig()`](#defineapiconfiginput),
-which registers **and** returns the config. They remain exported for backwards
-compatibility.
-:::
+> [!WARNING]
+> **Deprecated**
+> Both are deprecated in favor of [`defineApiConfig()`](#defineapiconfiginput),
+> which registers **and** returns the config. They remain exported for backwards
+> compatibility.
 
 `useInit()` merges (shallow-spreads) the given definitions into the singleton
 registry; `useInitApis()` is an alias that delegates to it. Called twice, the
@@ -206,10 +206,10 @@ If you need the URL a request **did** use, read `result.url` from a
 
 ### useBuildApiUrl(apiName, endpointName, options?)
 
-::: warning Deprecated
-Behaviorally identical wrapper kept for backwards compatibility and scheduled
-for removal in the next major. Use [`useBuildUrl()`](#usebuildurlapiname-endpointname-options).
-:::
+> [!WARNING]
+> **Deprecated**
+> Behaviorally identical wrapper kept for backwards compatibility and scheduled
+> for removal in the next major. Use [`useBuildUrl()`](#usebuildurlapiname-endpointname-options).
 
 ## Requests per method
 
@@ -470,12 +470,12 @@ wire-format fields.
 
 ### urlOptions (deprecated)
 
-::: warning Deprecated
-The nested form `{ urlOptions: { params, query, ignoreDefaultQuery } }` is kept
-for backwards compatibility and scheduled for removal in the next major. Pass
-the keys at the top level instead. When both are present, the flat keys win;
-`undefined` flat keys never overwrite the nested values.
-:::
+> [!WARNING]
+> **Deprecated**
+> The nested form `{ urlOptions: { params, query, ignoreDefaultQuery } }` is kept
+> for backwards compatibility and scheduled for removal in the next major. Pass
+> the keys at the top level instead. When both are present, the flat keys win;
+> `undefined` flat keys never overwrite the nested values.
 
 ### Body serialization
 

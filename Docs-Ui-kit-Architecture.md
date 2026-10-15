@@ -5,7 +5,7 @@ outside. The toolkit stays a pure service library; the kit adds presentation on 
 without reaching into the core.
 
 **Today** the kit is the foundations layer only: nine components (`button`,
-`input`, `card`, `badge`, `alert`, `toast`, `tabs`, `select`, `modal` <span class="vp-new-badge">new</span>) in the private `packages/ui` workspace,
+`input`, `card`, `badge`, `alert`, `toast`, `tabs`, `select`, `modal` **new**) in the private `packages/ui` workspace,
 styled with the SCSS framework vendored in `katanakit-js` (`scss/`, from `katanakit-css@0.12.5`). Everything else on this page marked "planned" is the
 target design, not the current state.
 

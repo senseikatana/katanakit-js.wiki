@@ -60,7 +60,7 @@ Legend: `[x]` done · `[ ]` planned.
 - [x] English documentation: README, Getting Started, Architecture, API
       Reference, Roadmap, CONTRIBUTING, SECURITY, CHANGELOG.
 - [x] Security fixes applied: URL scheme validation, DOM `on*` attribute block,
-      JSON-LD `</script>` escaping, worker cleanup, generic server errors.
+      JSON-LD `` escaping, worker cleanup, generic server errors.
 - [x] Verification gate (`check`, `build`, `examples:check`) run locally and by
       the release flow; docs deploy to Cloudflare with `bun run deploy`.
 - [x] `QueryClient` (TanStack Query Core): cache with GC, stale-while-revalidate,

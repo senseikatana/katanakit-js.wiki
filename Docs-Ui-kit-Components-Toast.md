@@ -1,4 +1,4 @@
-# Toast <span class="vp-new-badge">new</span>
+# Toast **new**
 
 ```ts
 import { toast } from "@katanakit/ui";
@@ -18,11 +18,11 @@ accessor convention.
 No JSX, no framework runtime — the store talks to `document.body` directly, so the
 same code works from Astro, Nuxt, plain Node scripts or a static page.
 
-::: tip Names
-The call shape follows [react-toastify](https://fkhadra.github.io/react-toastify/),
-but the option names are ours. `duration: 0` reads as "pin it open"; react-toastify's
-`autoClose: false` reads like a boolean.
-:::
+> [!TIP]
+> **Names**
+> The call shape follows [react-toastify](https://fkhadra.github.io/react-toastify/),
+> but the option names are ours. `duration: 0` reads as "pin it open"; react-toastify's
+> `autoClose: false` reads like a boolean.
 
 ## Variants
 
@@ -30,10 +30,7 @@ Five types. `error` escalates its own live region to `role="alert"`; everything 
 is a polite `role="status"`. `loading` is indeterminate and stays pinned until you
 dismiss or update it.
 
-<ClientOnly>
-  <div ref="variants" class="toast-demo"></div>
-</ClientOnly>
-
+<div ref="variants" class="toast-demo"></div>
 ```ts
 import { toast } from "@katanakit/ui";
 
@@ -49,10 +46,7 @@ toast.loading("Uploading 3 files…");
 `update()` swaps the content in place and keeps the id, position and stacking order,
 so a progress toast never jumps around the screen.
 
-<ClientOnly>
-  <div class="toast-demo"><button type="button" class="btn btn--primary" @click="runUpload">Run the upload demo</button></div>
-</ClientOnly>
-
+<div class="toast-demo"><button type="button" class="btn btn--primary" @click="runUpload">Run the upload demo</button></div>
 ```ts
 const handle = toast.loading("Uploading 3 files…");
 
@@ -79,21 +73,15 @@ The countdown freezes on `mouseenter` and on `focusin`, and the progress bar fre
 with it via `animation-play-state` — the bar and the JS timer never desync. Keyboard
 users get the same courtesy as mouse users.
 
-<ClientOnly>
-  <div class="toast-demo"><button type="button" class="btn btn--secondary" @click="runPause">Hover the toast</button></div>
-</ClientOnly>
-
+<div class="toast-demo"><button type="button" class="btn btn--secondary" @click="runPause">Hover the toast</button></div>
 ## Positions
 
 Six anchors: `top-right` (default), `top-center`, `top-left`, `bottom-right`,
 `bottom-center`, `bottom-left`. Each position gets its own stack, created lazily.
 
-<ClientOnly>
-  <div class="toast-demo toast-demo--wrap">
+<div class="toast-demo toast-demo--wrap">
     <button type="button" class="btn btn--ghost" @click="runPositions">Show all six</button>
   </div>
-</ClientOnly>
-
 ```ts
 toast.info("Top right", { position: "top-right" });
 toast.info("Bottom center", { position: "bottom-center" });
@@ -115,12 +103,30 @@ toast.info("Bottom center", { position: "bottom-center" });
 
 ## Contract
 
-<ComponentContract
-	name="Toast"
-	root="toast"
-	pure="toastClass"
-	factory="useToast"
-/>
+Every component in the kit follows one shape. Pure builders return a class string and
+touch nothing; factories build a DOM element and need a browser.
+
+| Surface | Import | Needs a DOM |
+| ------- | ------ | ----------- |
+| Pure class builder | `toastClass` | No — safe during SSR |
+| Element factory | `useToast` | Yes — throws with a pointer to the pure surface |
+
+```ts
+// Server and templates — pure
+<div class={toastClass({ /* … */ })}></div>
+
+// Browser — imperative
+document.body.append(useToast({ /* … */ }));
+```
+
+**Class names are unprefixed.** The root class is `toast`, not `kk-toast`, and every
+component rule is wrapped in `@layer katana`.
+
+That matters because these names collide 1:1 with [daisyUI](https://daisyui.com/components/).
+Unlayered CSS always beats layered CSS regardless of specificity or import order, so
+loading both is deterministic instead of "whoever came last". See
+[why](Docs-Ui-kit-Architecture#why-unprefixed-and-why-layer-katana).
+
 
 ## Store API
 
@@ -172,11 +178,11 @@ Both are pure and SSR-safe: no DOM, no state, just stable strings.
 - The countdown bar is `aria-hidden="true"`; it is a timing cue, not content.
 - `prefers-reduced-motion: reduce` removes every animation and the slide-in transform.
 
-::: info SSR
-`toast.*`, `useToast()` and `useToastContainer()` need a DOM and throw with a
-pointer to the fix — but only when called, never on import. On the server use
-`toastClass()` and `toastContainerClass()`, which are pure.
-:::
+> [!NOTE]
+> **SSR**
+> `toast.*`, `useToast()` and `useToastContainer()` need a DOM and throw with a
+> pointer to the fix — but only when called, never on import. On the server use
+> `toastClass()` and `toastContainerClass()`, which are pure.
 
 ```astro
 ---
@@ -195,16 +201,3 @@ import { toastClass, toastContainerClass } from "@katanakit/ui";
   toast.success("Deployed.");
 </script>
 ```
-
-<style scoped>
-.toast-demo {
-	display: flex;
-	gap: var(--spacing-3);
-	align-items: flex-start;
-	margin: var(--spacing-4) 0;
-}
-
-.toast-demo--wrap {
-	flex-wrap: wrap;
-}
-</style>

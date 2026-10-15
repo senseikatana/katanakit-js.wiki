@@ -32,9 +32,8 @@ Control whether an element is visible, invisible, or collapsed.
 | `.collapse` | No | No |
 | `.hidden` | No | No |
 
-::: tip
-Use `.invisible` when you want to hide an element but preserve its layout space. Use `.hidden` (from Display utilities) to remove it from the layout entirely.
-:::
+> [!TIP]
+> Use `.invisible` when you want to hide an element but preserve its layout space. Use `.hidden` (from Display utilities) to remove it from the layout entirely.
 
 ## SCSS Source
 

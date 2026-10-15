@@ -1,4 +1,4 @@
-# Modal <span class="vp-new-badge">new</span>
+# Modal **new**
 
 ```ts
 import { MAX_OPEN_DIALOGS, modal } from "@katanakit/ui";
@@ -18,14 +18,11 @@ focus back when it escapes.
 No JSX, no framework runtime — the same call works from Astro, Nuxt or a plain
 script.
 
-<ClientOnly>
-  <div class="modal-demo-row">
+<div class="modal-demo-row">
     <button type="button" class="btn btn--primary" @click="openSimple">Open dialog</button>
     <button type="button" class="btn btn--danger" @click="openNested">Open two, nested</button>
     <button type="button" class="btn btn--secondary" @click="openForm">Open with a form</button>
   </div>
-</ClientOnly>
-
 ## The portal decision
 
 The component owns the portal: it appends to `document.body` and removes itself
@@ -59,12 +56,12 @@ itself closing, and focusing it would trap focus in a detached subtree.
 `returnFocus: false` opts out, for flows that deliberately move focus elsewhere —
 for example, navigating to a confirmation screen after the dialog closes.
 
-::: tip The close button is a real control
-It stays in the <kbd>Tab</kbd> order and keeps its accessible name. That matters
-when `dismissOnEscape: false` disables both <kbd>Escape</kbd> and the backdrop:
-the button is then the **only** way out, and a keyboard-only user would otherwise
-be stranded. The dialog is always labelled by its heading, never by that button.
-:::
+> [!TIP]
+> **The close button is a real control**
+> It stays in the <kbd>Tab</kbd> order and keeps its accessible name. That matters
+> when `dismissOnEscape: false` disables both <kbd>Escape</kbd> and the backdrop:
+> the button is then the **only** way out, and a keyboard-only user would otherwise
+> be stranded. The dialog is always labelled by its heading, never by that button.
 
 ## Scroll lock
 
@@ -161,18 +158,28 @@ modal.open({ title: "Sign up", content: form });
 safe to pull into a module that also runs on the server. `modalClass()` and
 `modalContainerClass()` are pure and need no DOM.
 
-<ComponentContract
-	name="Modal"
-	root="modal"
-	pure="modalClass"
-	factory="modal.open"
-/>
+## Contract
 
-<style scoped>
-.modal-demo-row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--spacing-3);
-	margin: var(--spacing-4) 0;
-}
-</style>
+Every component in the kit follows one shape. Pure builders return a class string and
+touch nothing; factories build a DOM element and need a browser.
+
+| Surface | Import | Needs a DOM |
+| ------- | ------ | ----------- |
+| Pure class builder | `modalClass` | No — safe during SSR |
+| Element factory | `modal.open` | Yes — throws with a pointer to the pure surface |
+
+```ts
+// Server and templates — pure
+<div class={modalClass({ /* … */ })}></div>
+
+// Browser — imperative
+document.body.append(modal.open({ /* … */ }));
+```
+
+**Class names are unprefixed.** The root class is `modal`, not `kk-modal`, and every
+component rule is wrapped in `@layer katana`.
+
+That matters because these names collide 1:1 with [daisyUI](https://daisyui.com/components/).
+Unlayered CSS always beats layered CSS regardless of specificity or import order, so
+loading both is deterministic instead of "whoever came last". See
+[why](Docs-Ui-kit-Architecture#why-unprefixed-and-why-layer-katana).

@@ -166,7 +166,7 @@ so HyperUI markup is **not** drop-in for `.*` pages.
 Adding a preview = drop the upstream HTML under `docs/public/hyperui/…` and add one
 `<HyperUiShowcase />` — Tailwind picks up new classes through `@source`.
 
-::: info License
-HyperUI is released under the [MIT License](https://github.com/markmead/hyperui/blob/main/LICENSE).
-Previews link back to the upstream source file.
-:::
+> [!NOTE]
+> **License**
+> HyperUI is released under the [MIT License](https://github.com/markmead/hyperui/blob/main/LICENSE).
+> Previews link back to the upstream source file.

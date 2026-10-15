@@ -406,7 +406,7 @@ useAppend("#product-name", badge);
 ### useSetText(target, text)
 
 Sets `textContent`. **This is the safe sink for user-generated content** — no
-HTML parsing happens, so `<script>` in the string is displayed literally.
+HTML parsing happens, so `` in the string is displayed literally.
 
 ```ts
 import { useSetText } from "katanakit-js";

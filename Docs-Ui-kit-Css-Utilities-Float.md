@@ -63,9 +63,8 @@ Control element floating, clear behavior, stacking context isolation, and box mo
 </div>
 ```
 
-::: info
-The framework reset sets `box-sizing: border-box` on all elements by default (`*`, `*::before`, `*::after`). Use `.box-content` to opt out when needed.
-:::
+> [!NOTE]
+> The framework reset sets `box-sizing: border-box` on all elements by default (`*`, `*::before`, `*::after`). Use `.box-content` to opt out when needed.
 
 ## SCSS Source
 

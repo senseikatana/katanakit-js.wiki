@@ -90,9 +90,9 @@ The returned object is TanStack's native `QueryObserverResult`:
 
 Use `isPending` for "no data yet" and `isFetching` for "a background refetch is running" — that's what makes stale-while-revalidate work without blanking your UI.
 
-::: code-group
+**React**
 
-```tsx [React]
+```tsx
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/react";
 
 const query = useQuery({
@@ -102,10 +102,23 @@ const query = useQuery({
 // query.data, query.isPending, query.isError, query.error, query.status…
 ```
 
-```vue [Vue]
+**Vue**
+
+```vue
+<script setup>
+import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/vue";
+
+const query = useQuery({
+  queryKey: ["pokemon", id],
+  queryFn: useSafeQueryFn(() => useGetApi("pokeapi", "pokemonById", { params: { id } })),
+});
+// query.data, query.isPending, query.isError, query.status (reactive)
+</script>
 ```
 
-```tsx [Solid]
+**Solid**
+
+```tsx
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/solid";
 
 const query = useQuery(() => ({
@@ -115,7 +128,9 @@ const query = useQuery(() => ({
 // query.data, query.isPending, query.isError… (reactive store)
 ```
 
-```svelte [Svelte]
+**Svelte**
+
+```svelte
 <script lang="ts">
   import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/svelte";
 
@@ -132,7 +147,9 @@ const query = useQuery(() => ({
 {/if}
 ```
 
-```ts [Angular]
+**Angular**
+
+```ts
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/angular";
 
 readonly query = useQuery({
@@ -142,15 +159,13 @@ readonly query = useQuery({
 // query.data(), query.isPending(), query.isError()… (signals)
 ```
 
-:::
-
 ## useMutation
 
 Mutations run a `mutationFn` and expose `isPending`, `data`, `error`, `mutate`, `reset`:
 
-::: code-group
+**React**
 
-```tsx [React]
+```tsx
 import { useMutation, useQueryClient } from "katanakit-js/adapters/react";
 import { usePost } from "katanakit-js";
 
@@ -165,13 +180,28 @@ function CreateUser() {
 }
 ```
 
-```vue [Vue]
+**Vue**
+
+```vue
+<script setup>
+import { useMutation, useQueryClient } from "katanakit-js/adapters/vue";
+import { usePost } from "katanakit-js";
+
+const qc = useQueryClient();
+const mutation = useMutation({
+  mutationFn: (name: string) => usePost("api", "createUser", { name }),
+  onSuccess: () => qc.invalidateQueries({ queryKey: ["users"] }),
+});
+</script>
+
 <template>
   <button :disabled="mutation.isPending" @click="mutation.mutate('Ada')">Create</button>
 </template>
 ```
 
-```tsx [Solid]
+**Solid**
+
+```tsx
 import { useMutation, useQueryClient } from "katanakit-js/adapters/solid";
 
 const qc = useQueryClient();
@@ -181,7 +211,9 @@ const mutation = useMutation(() => ({
 }));
 ```
 
-```svelte [Svelte]
+**Svelte**
+
+```svelte
 <script lang="ts">
   import { useMutation, useQueryClient } from "katanakit-js/adapters/svelte";
 
@@ -195,7 +227,9 @@ const mutation = useMutation(() => ({
 <button disabled={$mutation.isPending} on:click={() => $mutation.mutate("Ada")}>Create</button>
 ```
 
-```ts [Angular]
+**Angular**
+
+```ts
 import { useMutation, useQueryClient } from "katanakit-js/adapters/angular";
 
 private readonly qc = useQueryClient();
@@ -204,8 +238,6 @@ readonly mutation = useMutation({
   onSuccess: () => this.qc.invalidateQueries({ queryKey: ["users"] }),
 });
 ```
-
-:::
 
 ## Framework-free (vanilla TS)
 

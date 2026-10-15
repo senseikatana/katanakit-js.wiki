@@ -33,12 +33,32 @@ useAlert({
 });
 ```
 
-<ComponentContract
-	name="Alert"
-	root="alert"
-	pure="alertClass"
-	factory="useAlert"
-/>
+## Contract
+
+Every component in the kit follows one shape. Pure builders return a class string and
+touch nothing; factories build a DOM element and need a browser.
+
+| Surface | Import | Needs a DOM |
+| ------- | ------ | ----------- |
+| Pure class builder | `alertClass` | No — safe during SSR |
+| Element factory | `useAlert` | Yes — throws with a pointer to the pure surface |
+
+```ts
+// Server and templates — pure
+<div class={alertClass({ /* … */ })}></div>
+
+// Browser — imperative
+document.body.append(useAlert({ /* … */ }));
+```
+
+**Class names are unprefixed.** The root class is `alert`, not `kk-alert`, and every
+component rule is wrapped in `@layer katana`.
+
+That matters because these names collide 1:1 with [daisyUI](https://daisyui.com/components/).
+Unlayered CSS always beats layered CSS regardless of specificity or import order, so
+loading both is deterministic instead of "whoever came last". See
+[why](Docs-Ui-kit-Architecture#why-unprefixed-and-why-layer-katana).
+
 
 ## Options
 
@@ -50,7 +70,7 @@ useAlert({
 | `dismissible` | `boolean`                                     | `false`  | Adds the accessible close button.       |
 | `onDismiss`   | `() => void`                                  | —        | Called after the alert is removed.      |
 
-::: info SSR
-The factory needs a DOM. On the server use `alertClass()` and render the
-markup yourself — the classes are stable strings.
-:::
+> [!NOTE]
+> **SSR**
+> The factory needs a DOM. On the server use `alertClass()` and render the
+> markup yourself — the classes are stable strings.

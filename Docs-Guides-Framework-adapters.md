@@ -11,9 +11,9 @@ Every UI adapter exposes the same surface: `useQuery`, `useMutation`, `useReques
 
 ## useQuery
 
-::: code-group
+**React**
 
-```tsx [React]
+```tsx
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/react";
 import { useGetApi, defineApiConfig } from "katanakit-js";
 
@@ -36,7 +36,9 @@ function Pokemon({ id }: { id: number }) {
 }
 ```
 
-```tsx [Solid]
+**Solid**
+
+```tsx
 import { Show } from "solid-js";
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/solid";
 import { useGetApi } from "katanakit-js";
@@ -55,7 +57,9 @@ function Pokemon() {
 }
 ```
 
-```svelte [Svelte]
+**Svelte**
+
+```svelte
 <script lang="ts">
   import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/svelte";
   import { useGetApi } from "katanakit-js";
@@ -75,7 +79,9 @@ function Pokemon() {
 {/if}
 ```
 
-```ts [Angular]
+**Angular**
+
+```ts
 import { Component } from "@angular/core";
 import { useQuery, useSafeQueryFn } from "katanakit-js/adapters/angular";
 import { useGetApi } from "katanakit-js";
@@ -92,17 +98,15 @@ export class PokemonComponent {
 }
 ```
 
-:::
-
 The Angular adapter must be called inside an injection context (component field initializer, constructor, or service) so it can auto-cleanup via `DestroyRef`.
 
 ## useMutation
 
 Mutations are not cached — they execute and report their state. Call `mutate(variables)` and read the result:
 
-::: code-group
+**React**
 
-```tsx [React]
+```tsx
 import { useMutation, useQueryClient } from "katanakit-js/adapters/react";
 import { usePost } from "katanakit-js";
 
@@ -117,7 +121,9 @@ function CreateUser() {
 }
 ```
 
-```tsx [Solid]
+**Solid**
+
+```tsx
 import { useMutation, useQueryClient } from "katanakit-js/adapters/solid";
 import { usePost } from "katanakit-js";
 
@@ -132,7 +138,9 @@ function CreateUser() {
 }
 ```
 
-```svelte [Svelte]
+**Svelte**
+
+```svelte
 <script lang="ts">
   import { useMutation, useQueryClient } from "katanakit-js/adapters/svelte";
   import { usePost } from "katanakit-js";
@@ -147,7 +155,9 @@ function CreateUser() {
 <button disabled={$mutation.isPending} on:click={() => $mutation.mutate("Ada")}>Create</button>
 ```
 
-```ts [Angular]
+**Angular**
+
+```ts
 import { Component } from "@angular/core";
 import { useMutation, useQueryClient } from "katanakit-js/adapters/angular";
 import { usePost } from "katanakit-js";
@@ -161,8 +171,6 @@ export class CreateUserComponent {
   });
 }
 ```
-
-:::
 
 ## useRequest
 

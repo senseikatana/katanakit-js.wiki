@@ -114,6 +114,5 @@ Control how auto-placed items flow into the grid.
 .row-span-full { grid-row: 1 / -1; }
 ```
 
-::: tip
-For more advanced grid features (auto-fill/fit, subgrid, masonry, named areas), see the [Grid Mixins](Docs-Ui-kit-Css-Mixins-Grid) documentation.
-:::
+> [!TIP]
+> For more advanced grid features (auto-fill/fit, subgrid, masonry, named areas), see the [Grid Mixins](Docs-Ui-kit-Css-Mixins-Grid) documentation.

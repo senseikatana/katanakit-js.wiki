@@ -1,4 +1,4 @@
-# Select <span class="vp-new-badge">new</span>
+# Select **new**
 
 ```ts
 import { useSelect } from "@katanakit/ui";
@@ -18,10 +18,7 @@ document.body.append(select.root);
 Built on the [WAI-ARIA select-only combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-select-only/)
 pattern.
 
-<ClientOnly>
-  <div ref="demo" class="select-demo"></div>
-</ClientOnly>
-
+<div ref="demo" class="select-demo"></div>
 ## Why `aria-activedescendant`, not roving `tabindex`
 
 Contrast [Tabs](Docs-Ui-kit-Components-Tabs), which uses roving `tabindex`. The difference is
@@ -37,10 +34,10 @@ id with `aria-activedescendant`. A screen reader still announces each option as
 the arrows move, and closing the list does not have to move focus back from
 somewhere it never left.
 
-::: warning `label` is not optional in practice
-A `role="combobox"` with no accessible name is announced as just "combo box". The
-user has no idea what they are being asked to choose. Always pass one.
-:::
+> [!WARNING]
+> **`label` is not optional in practice**
+> A `role="combobox"` with no accessible name is announced as just "combo box". The
+> user has no idea what they are being asked to choose. Always pass one.
 
 ## Keys
 
@@ -77,14 +74,11 @@ Pass `name` and the component also renders a hidden `<input>`, so the value join
 a normal form submission. Without it the component is presentational and the
 caller owns the value.
 
-<ClientOnly>
-  <form id="select-form" class="select-demo">
+<form id="select-form" class="select-demo">
     <div ref="demo2"></div>
     <button type="submit" class="btn btn--primary">Submit</button>
     <output ref="out" class="select-demo__out"></output>
   </form>
-</ClientOnly>
-
 ## Options
 
 | Option        | Type                     | Default             | Notes                                                    |
@@ -111,25 +105,28 @@ setOpen(true);
 
 `useSelect` needs a DOM. `selectClass()` is pure and safe on the server.
 
-<ComponentContract
-	name="Select"
-	root="select"
-	pure="selectClass"
-	factory="useSelect"
-/>
+## Contract
 
-<style scoped>
-.select-demo {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--spacing-3);
-	align-items: center;
-	margin: var(--spacing-4) 0;
-}
+Every component in the kit follows one shape. Pure builders return a class string and
+touch nothing; factories build a DOM element and need a browser.
 
-.select-demo__out {
-	font-family: var(--font-mono, monospace);
-	font-size: 0.8125rem;
-	color: var(--neutral-600);
-}
-</style>
+| Surface | Import | Needs a DOM |
+| ------- | ------ | ----------- |
+| Pure class builder | `selectClass` | No — safe during SSR |
+| Element factory | `useSelect` | Yes — throws with a pointer to the pure surface |
+
+```ts
+// Server and templates — pure
+<div class={selectClass({ /* … */ })}></div>
+
+// Browser — imperative
+document.body.append(useSelect({ /* … */ }));
+```
+
+**Class names are unprefixed.** The root class is `select`, not `kk-select`, and every
+component rule is wrapped in `@layer katana`.
+
+That matters because these names collide 1:1 with [daisyUI](https://daisyui.com/components/).
+Unlayered CSS always beats layered CSS regardless of specificity or import order, so
+loading both is deterministic instead of "whoever came last". See
+[why](Docs-Ui-kit-Architecture#why-unprefixed-and-why-layer-katana).

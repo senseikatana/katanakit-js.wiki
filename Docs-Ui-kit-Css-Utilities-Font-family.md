@@ -34,6 +34,5 @@ $font-family-map: (
 ) !default;
 ```
 
-::: info
-These font families use system font stacks for optimal performance -- no external font files need to be loaded.
-:::
+> [!NOTE]
+> These font families use system font stacks for optimal performance -- no external font files need to be loaded.

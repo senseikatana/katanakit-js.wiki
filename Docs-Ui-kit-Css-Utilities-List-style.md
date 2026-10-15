@@ -51,6 +51,5 @@ $list-style-type-list: (none, disc, decimal) !default;
 $list-style-position-list: (inside, outside) !default;
 ```
 
-::: info
-The framework reset sets `list-style: none` on all lists by default. Use `.list-disc` or `.list-decimal` to restore markers when needed.
-:::
+> [!NOTE]
+> The framework reset sets `list-style: none` on all lists by default. Use `.list-disc` or `.list-decimal` to restore markers when needed.

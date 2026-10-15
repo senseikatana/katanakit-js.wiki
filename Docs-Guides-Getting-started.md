@@ -50,7 +50,7 @@ bundler or import map:
 
 | CDN | URL (browser) | Notes |
 |-----|---------------|--------|
-| **jsDelivr `/+esm`** | `https://cdn.jsdelivr.net/npm/katanakit-js/+esm` | Recommended for `<script type="module">` |
+| **jsDelivr `/+esm`** | `https://cdn.jsdelivr.net/npm/katanakit-js/+esm` | Recommended for `` |
 | **esm.sh** | `https://esm.sh/katanakit-js` | Alternative ESM CDN |
 | **Raw package file** | `https://cdn.jsdelivr.net/npm/katanakit-js/dist/index.js` | Needs a bundler or an [import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) for `@js-temporal/polyfill` |
 | **unpkg** | `https://unpkg.com/katanakit-js/dist/index.js` | Same caveat as the raw file |
@@ -149,7 +149,7 @@ const result = await useGetApi<{ name: string }>("pokeapi", "pokemonById", {
 </script>
 ```
 
-Astro processes local `<script>` tags, so npm imports just work. For a **pure
+Astro processes local `` tags, so npm imports just work. For a **pure
 CDN** import, mark the script `is:inline` so Astro does not rewrite it:
 
 ```astro
@@ -204,10 +204,10 @@ Importing that file registers the config, and the default export carries both
 halves: the declared config under `api.config` and your methods directly on the
 facade. Inside a method, `this.config` is the same object.
 
-::: warning Use `function`, not an arrow
-Arrow functions have no `this` of their own, so `this.config` inside an arrow
-is `undefined`. The compiler catches it — write `async function () { … }`.
-:::
+> [!WARNING]
+> **Use `function`, not an arrow**
+> Arrow functions have no `this` of their own, so `this.config` inside an arrow
+> is `undefined`. The compiler catches it — write `async function () { … }`.
 
 | Service | Import | Methods on the facade |
 |---------|--------|----------------------|

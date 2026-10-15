@@ -2,9 +2,8 @@
 
 Control the placement of positioned elements using `top`, `right`, `bottom`, `left`, and `inset` properties.
 
-::: tip
-These classes only work on positioned elements. Pair them with `.relative`, `.absolute`, `.fixed`, or `.sticky`.
-:::
+> [!TIP]
+> These classes only work on positioned elements. Pair them with `.relative`, `.absolute`, `.fixed`, or `.sticky`.
 
 ## Inset (All Sides)
 

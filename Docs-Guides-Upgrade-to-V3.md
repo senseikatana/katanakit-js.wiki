@@ -49,11 +49,11 @@ Prisma will detect the drift and generate the migration; if you are applying
 this to a live database by hand, take the `ALTER TABLE` above and leave the
 migration file to the next `migrate dev` run.
 
-::: warning This is the only schema-breaking change in the library
-`Post.authorId` keeps its column name and type, and the other models
-(`Conversation`, `Message`) are untouched. Only `users` → `accounts` and every
-`db.public.User` reference in your code.
-:::
+> [!WARNING]
+> **This is the only schema-breaking change in the library**
+> `Post.authorId` keeps its column name and type, and the other models
+> (`Conversation`, `Message`) are untouched. Only `users` → `accounts` and every
+> `db.public.User` reference in your code.
 
 ## Added in v3
 

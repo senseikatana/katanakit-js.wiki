@@ -39,9 +39,8 @@ Control text decoration lines (underline, overline, line-through) and how overfl
 <p class="text-clip w-64">This text will be clipped without ellipsis.</p>
 ```
 
-::: tip
-`.truncate` is a shorthand that combines `overflow: hidden`, `text-overflow: ellipsis`, and `white-space: nowrap` for single-line text truncation.
-:::
+> [!TIP]
+> `.truncate` is a shorthand that combines `overflow: hidden`, `text-overflow: ellipsis`, and `white-space: nowrap` for single-line text truncation.
 
 ## SCSS Source
 

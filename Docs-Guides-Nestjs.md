@@ -427,13 +427,12 @@ const client = kit.useQueryClient();
 await client.invalidateQueries({ queryKey: ["products"] });
 ```
 
-::: warning
-The shared client is **process-global** — the same instance is reused across
-requests for the lifetime of the Nest process. Do not use it to cache
-per-request, per-user data without scoping the `queryKey` by user; for
-request-scoped caches use `useCreateQueryClient()` / `QueryClientFactory.create()`
-from `katanakit-js` instead.
-:::
+> [!WARNING]
+> The shared client is **process-global** — the same instance is reused across
+> requests for the lifetime of the Nest process. Do not use it to cache
+> per-request, per-user data without scoping the `queryKey` by user; for
+> request-scoped caches use `useCreateQueryClient()` / `QueryClientFactory.create()`
+> from `katanakit-js` instead.
 
 **Real use case** — write-through invalidation: after a successful `usePost()`,
 invalidate the list key so the next read refetches, or seed the cache with
@@ -515,9 +514,9 @@ the platform request type. Nest runs on Express by default; with the Fastify
 adapter the raw request is Fastify's. A structural type works for both and keeps
 KatanaKit free of framework imports:
 
-::: code-group
+**Express**
 
-```ts [Express]
+```ts
 import type { Request } from "express";
 import type { AccessSubject } from "katanakit-js";
 import { useRequireCapability } from "katanakit-js/adapters/nestjs";
@@ -532,7 +531,9 @@ export const CanPublish = useRequireCapability<AccountRequest>(
 );
 ```
 
-```ts [Fastify]
+**Fastify**
+
+```ts
 import type { AccessSubject } from "katanakit-js";
 import { useRequireCapability } from "katanakit-js/adapters/nestjs";
 
@@ -545,8 +546,6 @@ export const CanPublish = useRequireCapability<FastifyAccountRequest>(
   (request) => request.account ?? null,
 );
 ```
-
-:::
 
 Define guards at module scope — as in the examples above — so the capability
 and resolver closure are created once and shared by every route that uses the

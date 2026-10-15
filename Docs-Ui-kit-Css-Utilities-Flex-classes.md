@@ -102,6 +102,5 @@ Control the visual order of flex items.
 }
 ```
 
-::: tip
-For flex container utilities (direction, wrap, alignment), see the [Flex Mixins](Docs-Ui-kit-Css-Mixins-Flex) documentation.
-:::
+> [!TIP]
+> For flex container utilities (direction, wrap, alignment), see the [Flex Mixins](Docs-Ui-kit-Css-Mixins-Flex) documentation.

@@ -1,4 +1,4 @@
-# Tabs <span class="vp-new-badge">new</span>
+# Tabs **new**
 
 ```ts
 import { useTabs } from "@katanakit/ui";
@@ -17,10 +17,7 @@ document.body.append(tabs.root);
 Built on the [WAI-ARIA tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/):
 `role="tablist"` over `role="tab"` buttons, each owning a `role="tabpanel"`.
 
-<ClientOnly>
-  <div ref="demo" class="tabs-demo"></div>
-</ClientOnly>
-
+<div ref="demo" class="tabs-demo"></div>
 ## Why roving tabindex
 
 A tablist is **one composite widget**, not a list of independent controls. The user
@@ -32,15 +29,12 @@ times just to get past the group.
 So the selected tab carries `tabindex="0"` and the rest carry `tabindex="-1"`.
 Pressing <kbd>Tab</kbd> once leaves the whole widget.
 
-<ClientOnly>
-  <div ref="stops" class="tabs-demo"></div>
-</ClientOnly>
-
-::: tip Panels are always keyboard reachable
-Every panel gets `tabindex="0"`. A panel containing nothing focusable would
-otherwise be unreachable — the user selects a tab, focus stays on the tab, and
-they can never read what it revealed.
-:::
+<div ref="stops" class="tabs-demo"></div>
+> [!TIP]
+> **Panels are always keyboard reachable**
+> Every panel gets `tabindex="0"`. A panel containing nothing focusable would
+> otherwise be unreachable — the user selects a tab, focus stays on the tab, and
+> they can never read what it revealed.
 
 ## Activation
 
@@ -51,13 +45,10 @@ focus. That is what most users expect from tabs.
 <kbd>Enter</kbd> or <kbd>Space</kbd> to commit. Use it when selecting a tab is
 expensive, or when it would change the URL.
 
-<ClientOnly>
-  <div class="tabs-demo tabs-demo--row">
+<div class="tabs-demo tabs-demo--row">
     <button type="button" class="btn btn--primary" @click="mount('automatic')">Automatic</button>
     <button type="button" class="btn btn--secondary" @click="mount('manual')">Manual</button>
   </div>
-</ClientOnly>
-
 | Key            | Action                                                        |
 | -------------- | ------------------------------------------------------------- |
 | <kbd>←</kbd> / <kbd>→</kbd> | Previous / next **enabled** tab, wrapping around. |
@@ -94,21 +85,28 @@ select("billing"); // select without moving focus
 
 `useTabs` needs a DOM. `tabsClass()` is pure and safe to call on the server.
 
-<ComponentContract
-	name="Tabs"
-	root="tabs"
-	pure="tabsClass"
-	factory="useTabs"
-/>
+## Contract
 
-<style scoped>
-.tabs-demo {
-	margin: var(--spacing-4) 0;
-}
+Every component in the kit follows one shape. Pure builders return a class string and
+touch nothing; factories build a DOM element and need a browser.
 
-.tabs-demo--row {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--spacing-3);
-}
-</style>
+| Surface | Import | Needs a DOM |
+| ------- | ------ | ----------- |
+| Pure class builder | `tabsClass` | No — safe during SSR |
+| Element factory | `useTabs` | Yes — throws with a pointer to the pure surface |
+
+```ts
+// Server and templates — pure
+<div class={tabsClass({ /* … */ })}></div>
+
+// Browser — imperative
+document.body.append(useTabs({ /* … */ }));
+```
+
+**Class names are unprefixed.** The root class is `tabs`, not `kk-tabs`, and every
+component rule is wrapped in `@layer katana`.
+
+That matters because these names collide 1:1 with [daisyUI](https://daisyui.com/components/).
+Unlayered CSS always beats layered CSS regardless of specificity or import order, so
+loading both is deterministic instead of "whoever came last". See
+[why](Docs-Ui-kit-Architecture#why-unprefixed-and-why-layer-katana).
