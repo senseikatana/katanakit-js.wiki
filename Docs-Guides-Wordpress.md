@@ -297,6 +297,12 @@ the site over REST and that changes what it can do about roles.
 API *does* expose is `roles`, `capabilities` and `extra_capabilities` on a user,
 but only with `context=edit` and an authenticated caller holding `list_users`.
 
+> [!TIP]
+> **The role still has to exist in WordPress**
+> Declaring it here does not create it. For the wp-cli command, the mu-plugin
+> that does, and the capability rules that keep it from becoming a hole, see
+> [WordPress Roles](Docs-Guides-Wordpress-roles).
+
 So the adapter splits the job in two:
 
 | Task | Reachable over REST? | Adapter method |
@@ -390,6 +396,11 @@ stripped of its roles fails closed and looks like a missing grant. Unknown roles
 throw instead — which is exactly why `useWpSyncRoles()` belongs right after the
 declarations.
 
+The subject plugs straight into `useRequireCapability()` — one guard per
+framework, same `401`/`403` semantics everywhere. See
+[Capability guards](Docs-Guides-Framework-adapters#capability-guards) for the Astro,
+Next, Nuxt, Hono and Express wiring.
+
 The subject composes with the rest of the access kit. A dashboard that shares
 one order with one person reaches for `useGrantAwareCan()` — the subject's
 global roles answer *"what class of thing may they ever do"*, a grant answers
@@ -462,7 +473,8 @@ is how a green badge ends up hiding a hole.
 
 - **A role is not a capability grant.** Declaring `wpCapabilities` changes
   nothing on the site. The role itself must already exist in WordPress; the
-  declaration is the specification, not the implementation.
+  declaration is the specification, not the implementation. [WordPress
+  Roles](Docs-Guides-Wordpress-roles) creates it.
 - **`roles`, `capabilities` and `extra_capabilities` need `context=edit`.**
   Reading users with the default context returns no roles at all, and an audit
   built on that reports every capability missing. The role methods ask for the
@@ -491,6 +503,7 @@ is how a green badge ends up hiding a hole.
 
 ## Related
 
+- [WordPress Roles](Docs-Guides-Wordpress-roles) — creating the roles this page declares, in wp-cli or PHP.
 - [Astro Adapter](Docs-Guides-Services-Astro-adapter) — turning these calls into static routes.
 - [Query Client](Docs-Guides-Query-client) — caching and invalidating CMS reads.
 - [HTTP Client](Docs-Guides-Services-Http-client) — the underlying Safe Result and options.

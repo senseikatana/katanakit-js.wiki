@@ -52,6 +52,7 @@
   * [Upgrade to v5](Docs-Guides-Upgrade-to-V5)
   * [Upgrade to v6](Docs-Guides-Upgrade-to-V6)
   * [Generic Watch](Docs-Guides-Watch)
+  * [WordPress Roles](Docs-Guides-Wordpress-roles)
   * [WordPress](Docs-Guides-Wordpress)
 
 * **Explanation**
