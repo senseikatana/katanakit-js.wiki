@@ -1,5 +1,5 @@
 * **Start here**
-  * [`katanakit-js`](Home)
+  * [KatanaKit JS:](Home)
   * [Documentation](Docs-index)
   * [Getting Started](Docs-Guides-Getting-started)
   * [Tutorial: Your First API Client](Docs-Tutorials-First-api-client)
