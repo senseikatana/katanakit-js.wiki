@@ -215,8 +215,6 @@ facade. Inside a method, `this.config` is the same object.
 | Notion | `defineNotionConfig` | yes |
 | WordPress | `defineWordPressConfig` | yes |
 | InsForge | `defineInsforgeConfig` | yes |
-| Telegram | `defineTelegramConfig` | no (config only) |
-| WhatsApp | `defineWhatsAppConfig` | no (config only) |
 
 The old `useInit*` functions still work and are marked `@deprecated` — they are
 a one-for-one rename of the config half; the full migration table lives in
@@ -229,7 +227,7 @@ The site has four kinds of pages, one per reader need:
 | If you want to… | Read |
 | ---------------------------------------------------------- | ---------------------------------------------------------- |
 | **Learn by building**, step by step | [Tutorial: Your First API Client](Docs-Tutorials-First-api-client) |
-| **Do a specific task** — HTTP client, framework, filesystem, bots | [Guides](Docs-Guides-Services-index) — [HTTP Client](Docs-Guides-Services-Http-client), [Query Client](Docs-Guides-Query-client), [Filesystem](Docs-Guides-Filesystem), [Notion](Docs-Guides-Notion), [WordPress](Docs-Guides-Wordpress), [InsForge](Docs-Guides-Insforge), [Telegram](Docs-Guides-Telegram), [WhatsApp](Docs-Guides-Whatsapp), [Kitt assistant](Docs-Guides-Assistant) |
+| **Do a specific task** — HTTP client, framework, filesystem, bots | [Guides](Docs-Guides-Services-index) — [HTTP Client](Docs-Guides-Services-Http-client), [Query Client](Docs-Guides-Query-client), [Filesystem](Docs-Guides-Filesystem), [Notion](Docs-Guides-Notion), [WordPress](Docs-Guides-Wordpress), [InsForge](Docs-Guides-Insforge), [Kitt assistant](Docs-Guides-Assistant) |
 | **Look up an exact fact** — signature, option, error code | [Service pages](Docs-Guides-Services-index) and the generated [API Reference](https://docs.senseikatana.com/api/) |
 | **Understand why** it is built this way | [Why KatanaKit](Docs-Explanation-Why-katanakit), [Architecture](Docs-Guides-Architecture), [Decisions (ADRs)](Docs-Explanation-Decisions-index) |
 

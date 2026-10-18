@@ -43,7 +43,6 @@
   * [Viewport](Docs-Guides-Services-Viewport)
   * [Vue Adapter](Docs-Guides-Services-Vue-adapter)
   * [Worker](Docs-Guides-Services-Worker)
-  * [Telegram](Docs-Guides-Telegram)
   * [Upgrade Guides](Docs-Guides-Upgrade-to-index)
   * [Upgrade to v2](Docs-Guides-Upgrade-to-V2)
   * [Upgrade to v3](Docs-Guides-Upgrade-to-V3)
@@ -51,7 +50,6 @@
   * [Upgrade to v5](Docs-Guides-Upgrade-to-V5)
   * [Upgrade to v6](Docs-Guides-Upgrade-to-V6)
   * [Generic Watch](Docs-Guides-Watch)
-  * [WhatsApp](Docs-Guides-Whatsapp)
   * [WordPress](Docs-Guides-Wordpress)
 
 * **Explanation**
@@ -60,6 +58,7 @@
   * [ADR-0003: Framework adapters only on subpath exports](Docs-Explanation-Decisions-Adr-0003-adapter-subpath-exports)
   * [ADR-0004: Hexagonal layout with a pure core](Docs-Explanation-Decisions-Adr-0004-hexagonal-core)
   * [ADR-0005: Docs as code — generated reference, four page kinds](Docs-Explanation-Decisions-Adr-0005-docs-as-code)
+  * [ADR-0006: Retire the Telegram and WhatsApp adapters](Docs-Explanation-Decisions-Adr-0006-retire-telegram-whatsapp-adapters)
   * [Decision records (ADR)](Docs-Explanation-Decisions-index)
   * [Explanation](Docs-Explanation-index)
   * [Why KatanaKit](Docs-Explanation-Why-katanakit)
