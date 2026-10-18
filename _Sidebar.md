@@ -1,10 +1,11 @@
 * **Start here**
-  * [KatanaKit JS:](Home)
+  * [KatanaKit JS](Home)
   * [Documentation](Docs-index)
   * [Getting Started](Docs-Guides-Getting-started)
   * [Tutorial: Your First API Client](Docs-Tutorials-First-api-client)
 
 * **Guides**
+  * [Access Control](Docs-Guides-Access-control)
   * [Architecture](Docs-Guides-Architecture)
   * [Assistant (Kitt)](Docs-Guides-Assistant)
   * [Better Auth](Docs-Guides-Better-auth)
@@ -20,6 +21,7 @@
   * [PhotoSwipe](Docs-Guides-Photoswipe)
   * [Query Client](Docs-Guides-Query-client)
   * [Roadmap](Docs-Guides-Roadmap)
+  * [Arrays](Docs-Guides-Services-Arrays)
   * [Astro Adapter](Docs-Guides-Services-Astro-adapter)
   * [Converter](Docs-Guides-Services-Converter)
   * [Dates](Docs-Guides-Services-Dates)
@@ -59,6 +61,9 @@
   * [ADR-0004: Hexagonal layout with a pure core](Docs-Explanation-Decisions-Adr-0004-hexagonal-core)
   * [ADR-0005: Docs as code — generated reference, four page kinds](Docs-Explanation-Decisions-Adr-0005-docs-as-code)
   * [ADR-0006: Retire the Telegram and WhatsApp adapters](Docs-Explanation-Decisions-Adr-0006-retire-telegram-whatsapp-adapters)
+  * [ADR-0007: WordPress roles are declared in the app, not created over REST](Docs-Explanation-Decisions-Adr-0007-wordpress-roles-declared-not-created)
+  * [ADR-0008: Access is three orthogonal axes, not one role ladder](Docs-Explanation-Decisions-Adr-0008-access-is-three-orthogonal-axes)
+  * [ADR-0009: The @/ alias is used in src/, rewritten by tsc-alias at build](Docs-Explanation-Decisions-Adr-0009-alias-imports-in-src)
   * [Decision records (ADR)](Docs-Explanation-Decisions-index)
   * [Explanation](Docs-Explanation-index)
   * [Why KatanaKit](Docs-Explanation-Why-katanakit)
