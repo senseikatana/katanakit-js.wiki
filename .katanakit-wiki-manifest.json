@@ -15,6 +15,7 @@
     "Docs-Explanation-Decisions-Adr-0012-currency-adapter-in-infrastructure.md",
     "Docs-Explanation-Decisions-Adr-0013-round-money-with-intl.md",
     "Docs-Explanation-Decisions-Adr-0014-frankfurter-ecb-rates.md",
+    "Docs-Explanation-Decisions-Adr-0015-cross-rates-through-a-pivot.md",
     "Docs-Explanation-Decisions-index.md",
     "Docs-Explanation-index.md",
     "Docs-Explanation-Service-architecture.md",
