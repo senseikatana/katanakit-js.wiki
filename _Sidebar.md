@@ -10,6 +10,7 @@
   * [Assistant (Kitt)](Docs-Guides-Assistant)
   * [Better Auth](Docs-Guides-Better-auth)
   * [Bun Adapter](Docs-Guides-Bun-adapter)
+  * [Currency Conversion](Docs-Guides-Currency)
   * [Error Handling](Docs-Guides-Errors)
   * [Faker (seed data)](Docs-Guides-Faker)
   * [Filesystem (Node/Bun)](Docs-Guides-Filesystem)
@@ -65,8 +66,14 @@
   * [ADR-0007: WordPress roles are declared in the app, not created over REST](Docs-Explanation-Decisions-Adr-0007-wordpress-roles-declared-not-created)
   * [ADR-0008: Access is three orthogonal axes, not one role ladder](Docs-Explanation-Decisions-Adr-0008-access-is-three-orthogonal-axes)
   * [ADR-0009: The @/ alias is used in src/, rewritten by tsc-alias at build](Docs-Explanation-Decisions-Adr-0009-alias-imports-in-src)
+  * [ADR-0010: The use* prefix is kept for public methods; on* is reserved for Observer callbacks](Docs-Explanation-Decisions-Adr-0010-use-prefix-on-callbacks)
+  * [ADR-0011: No static business methods — Singleton plus DI instead](Docs-Explanation-Decisions-Adr-0011-no-static-business-methods)
+  * [ADR-0012: The currency rate adapter lives in src/infrastructure/, with flat helpers as the composition point](Docs-Explanation-Decisions-Adr-0012-currency-adapter-in-infrastructure)
+  * [ADR-0013: Money is rounded with Intl.NumberFormat, not Math.round](Docs-Explanation-Decisions-Adr-0013-round-money-with-intl)
+  * [ADR-0014: Frankfurter/ECB reference rates behind the ICurrencyRateProvider port](Docs-Explanation-Decisions-Adr-0014-frankfurter-ecb-rates)
   * [Decision records (ADR)](Docs-Explanation-Decisions-index)
   * [Explanation](Docs-Explanation-index)
+  * [Service Architecture](Docs-Explanation-Service-architecture)
   * [Why KatanaKit](Docs-Explanation-Why-katanakit)
 
 * **UI Kit**
