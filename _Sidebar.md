@@ -34,6 +34,7 @@
   * [Geometry](Docs-Guides-Services-Geometry)
   * [HTTP Client](Docs-Guides-Services-Http-client)
   * [Services](Docs-Guides-Services-index)
+  * [katanakitAI](Docs-Guides-Services-Katanakit-ai)
   * [Logger](Docs-Guides-Services-Logger)
   * [Nuxt Adapter](Docs-Guides-Services-Nuxt-adapter)
   * [Observer](Docs-Guides-Services-Observer)
