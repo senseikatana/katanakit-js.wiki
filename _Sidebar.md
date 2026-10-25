@@ -73,6 +73,7 @@
   * [ADR-0013: Money is rounded with Intl.NumberFormat, not Math.round](Docs-Explanation-Decisions-Adr-0013-round-money-with-intl)
   * [ADR-0014: Frankfurter/ECB reference rates behind the ICurrencyRateProvider port](Docs-Explanation-Decisions-Adr-0014-frankfurter-ecb-rates)
   * [ADR-0015: Cross-rates divide through a pivot currency](Docs-Explanation-Decisions-Adr-0015-cross-rates-through-a-pivot)
+  * [ADR-0016: Universal runtime APIs in the core](Docs-Explanation-Decisions-Adr-0016-universal-runtime-apis-in-core)
   * [Decision records (ADR)](Docs-Explanation-Decisions-index)
   * [Explanation](Docs-Explanation-index)
   * [Service Architecture](Docs-Explanation-Service-architecture)
