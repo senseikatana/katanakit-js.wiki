@@ -353,6 +353,7 @@ Runnable projects live in [`examples/`](https://github.com/senseikatana/katanaki
 | [`notion`](https://github.com/senseikatana/katanakit-js/blob/main/examples/notion) · [`wordpress`](https://github.com/senseikatana/katanakit-js/blob/main/examples/wordpress) | Content integrations |
 | [`agent`](https://github.com/senseikatana/katanakit-js/blob/main/examples/agent) · [`observer`](https://github.com/senseikatana/katanakit-js/blob/main/examples/observer) · [`geometry`](https://github.com/senseikatana/katanakit-js/blob/main/examples/geometry) | Agent providers, watchers, geometry helpers |
 | [`seed`](https://github.com/senseikatana/katanakit-js/blob/main/examples/seed) | Faker-driven test data |
+| [`dashboard`](https://github.com/senseikatana/katanakit-js/blob/main/examples/dashboard) | Every documented UI component composed into a full admin dashboard |
 
 ---
 

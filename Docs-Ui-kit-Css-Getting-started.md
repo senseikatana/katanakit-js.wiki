@@ -79,6 +79,7 @@ Override any `!default` map before importing:
 
 ## Next steps
 
+- [Tailwind CSS & presets](Docs-Ui-kit-Css-Integrations-Tailwind) — compose with Tailwind 4, FlyonUI or daisyUI
 - [Design Tokens](Docs-Ui-kit-Css-Core-Tokens) — all token maps and access functions
 - [Colors](Docs-Ui-kit-Css-Core-Colors) · [Dark Mode](Docs-Ui-kit-Css-Core-Dark-mode) — palettes and theming
 - [Breakpoints](Docs-Ui-kit-Css-Core-Breakpoints) — responsive mixins

@@ -96,6 +96,7 @@
   * [Design Tokens](Docs-Ui-kit-Css-Core-Tokens)
   * [Getting Started](Docs-Ui-kit-Css-Getting-started)
   * [KatanaKit CSS](Docs-Ui-kit-Css-index)
+  * [Tailwind CSS & Presets](Docs-Ui-kit-Css-Integrations-Tailwind)
   * [Flexbox](Docs-Ui-kit-Css-Mixins-Flex)
   * [Grid](Docs-Ui-kit-Css-Mixins-Grid)
   * [API Reference](Docs-Ui-kit-Css-Reference-Api-reference)
@@ -136,6 +137,7 @@
 * **Examples and packages**
   * [Kitt digital assistant (generic demo)](Examples-Assistant-README)
   * [Knowledge base](Examples-Assistant-Knowledge-base)
+  * [Dashboard example](Examples-Dashboard-README)
   * [Query examples](Examples-Query-README)
   * [Seed data example](Examples-Seed-README)
   * [@katanakit/ui](Packages-Ui-README)
