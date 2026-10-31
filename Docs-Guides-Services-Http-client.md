@@ -29,44 +29,78 @@ never by mutating the registry per request.
 import { defineApiConfig, useGetApi, usePost } from "katanakit-js";
 
 defineApiConfig({
-  pokeapi: {
-    baseUri: "https://pokeapi.co/api/v2",
+  hpApi: {
+    baseUri: "https://hp-api.onrender.com",
     endpoints: {
-      pokemonById: "/pokemon/:id/",
-      pokemons: "/pokemon/",
+      characters: "/api/characters",
+      characterById: "/api/characters/:id",
+      houseCharacters: "/api/characters/house/:house",
+      spells: "/api/spells",
     },
-    defaultQueryParams: { pokemons: { limit: 20 } },
   },
-  jsonplaceholder: {
-    baseUri: "https://jsonplaceholder.typicode.com",
+  dummyjson: {
+    baseUri: "https://dummyjson.com",
     endpoints: {
-      posts: "/posts",
-      postById: "/posts/:id",
+      products: "/products",
+      productById: "/products/:id",
+      searchProducts: "/products/search",
+      addProduct: "/products/add",
+      users: "/users",
     },
+    defaultQueryParams: { products: { limit: 20 } },
   },
 });
 
-interface Pokemon {
-  name: string;
+interface Product {
   id: number;
-  types: { type: { name: string } }[];
+  title: string;
+  price: number;
+  rating: number;
+  stock: number;
 }
 
-const result = await useGetApi<Pokemon>("pokeapi", "pokemonById", {
-  params: { id: 25 },
+const result = await useGetApi<Product>("dummyjson", "productById", {
+  params: { id: 1 },
 });
 
 if (result.ok) {
-  console.log(result.data.name);   // "pikachu"
-  console.log(result.status);      // 200
+  console.log(result.data.title); // "Essence Mascara Lash Princess"
+  console.log(result.data.price); // 9.99
+  console.log(result.status);     // 200
 } else {
   console.error(result.error.status, result.error.message);
 }
+```
 
-await usePost("jsonplaceholder", "posts", {
-  title: "Hello World",
-  body: "My first post",
-  userId: 1,
+Both APIs coexist in one registry — a niche public dataset and a sandbox with
+realistic pagination — and each keeps its own base URI, path params and
+defaults. Adding a third is three lines, not a new client:
+
+```ts
+interface Spell {
+  id: string;
+  name: string;
+  description: string;
+}
+
+const spells = await useGetApi<Spell[]>("hpApi", "spells");
+if (spells.ok) console.log(spells.data.length); // 77
+
+const phones = await useGetApi<{ products: Product[]; total: number }>(
+  "dummyjson",
+  "searchProducts",
+  { query: { q: "phone" } },
+);
+if (phones.ok) console.log(phones.data.total); // 194 products, filtered by q
+
+const gryffindor = await useGetApi<{ name: string }[]>("hpApi", "houseCharacters", {
+  params: { house: "gryffindor" },
+});
+
+// POST works the same way: JSON body, Safe Result back.
+const created = await usePost<{ id: number; title: string }>("dummyjson", "addProduct", {
+  title: "Handmade ceramic mug",
+  price: 24.5,
 });
 ```
 
@@ -83,11 +117,11 @@ with no second registration step.
 import { defineApiConfig, useFetch } from "katanakit-js";
 
 export default defineApiConfig({
-  pokeapi: { baseUri: "https://pokeapi.co/api/v2", endpoints: { byId: "/pokemon/:id/" } },
+  dummyjson: { baseUri: "https://dummyjson.com", endpoints: { byId: "/products/:id" } },
   debug: true,
-  getPokemon: async function () {
-    if (this.config.debug) console.log("fetching pokemon");
-    return useFetch("pokeapi", "byId", { params: { id: 25 } });
+  getProduct: async function () {
+    if (this.config.debug) console.log("fetching product");
+    return useFetch("dummyjson", "byId", { params: { id: 1 } });
   },
 });
 ```
@@ -105,8 +139,8 @@ Rules the function enforces:
   `[FetchApiManager] defineApiConfig: "<name>" is not an API entry (expected an
   object with baseUri and endpoints).`
 
-TypeScript infers the registry keys from the literal, so `api.config.pokeapi`
-is typed as `ApiEntry` and `api.getPokemon()` keeps its return type.
+TypeScript infers the registry keys from the literal, so `api.config.dummyjson`
+is typed as `ApiEntry` and `api.getProduct()` keeps its return type.
 
 **Real use case** — `src/apis/config.ts` can own every integration (CMS,
 analytics, commerce), expose boolean feature flags, and export typed methods
@@ -128,7 +162,7 @@ later definition wins for identical keys:
 import { useInit } from "katanakit-js";
 
 useInit({
-  pokeapi: { baseUri: "https://pokeapi.co/api/v2", endpoints: { byId: "/pokemon/:id/" } },
+  dummyjson: { baseUri: "https://dummyjson.com", endpoints: { byId: "/products/:id" } },
 });
 ```
 
@@ -167,8 +201,8 @@ the string:
 ```ts
 import { useBuildUrl } from "katanakit-js";
 
-useBuildUrl("pokeapi", "pokemonById", { params: { id: 25 } });
-// → "https://pokeapi.co/api/v2/pokemon/25/"
+useBuildUrl("dummyjson", "productById", { params: { id: 1 } });
+// → "https://dummyjson.com/products/1"
 ```
 
 How the pieces are assembled:
@@ -189,7 +223,7 @@ the process. It throws on an unregistered API, an unknown endpoint and a
 disallowed scheme.
 
 ```ts
-useBuildUrl("pokeapi", "pokemonById");              // throws: endpoint is missing :id
+useBuildUrl("dummyjson", "productById");              // throws: endpoint is missing :id
 useBuildUrl("nope", "byId");                        // throws: API not registered
 ```
 
@@ -226,13 +260,13 @@ nesting:
 ```ts
 import { useFetch } from "katanakit-js";
 
-const result = await useFetch<{ results: unknown[] }>("pokeapi", "pokemons", {
+const result = await useFetch<{ products: unknown[] }>("dummyjson", "products", {
   method: "GET",
   query: { limit: 2 },
   headers: { Authorization: `Bearer ${token}` },
 });
 
-if (result.ok) console.log(result.data.results);
+if (result.ok) console.log(result.data.products);
 ```
 
 What the method does, in order:
@@ -261,7 +295,7 @@ What the method does, in order:
 backend's validation message.
 
 ```ts
-const result = await useFetch("jsonplaceholder", "posts", {
+const result = await useFetch("dummyjson", "posts", {
   method: "POST",
   body: { title: "Hello" },
   headers: { Authorization: `Bearer ${token}` },
@@ -279,13 +313,13 @@ response shape:
 ```ts
 import { useGetApi } from "katanakit-js";
 
-const result = await useGetApi<Pokemon>("pokeapi", "pokemonById", {
-  params: { id: 25 },
+const result = await useGetApi<Product>("dummyjson", "productById", {
+  params: { id: 1 },
 });
 
 if (result.ok) {
-  console.log(result.data.name);   // "pikachu"
-  console.log(result.data.types);  // [{ type: { name: "electric" } }]
+  console.log(result.data.title);  // "Essence Mascara Lash Princess"
+  console.log(result.data.price);  // 9.99
 } else {
   console.error(result.error.status, result.error.message);
 }
@@ -296,9 +330,11 @@ as a query param and read `result.status` to distinguish "no results" (`200`)
 from a backend failure (`5xx`).
 
 ```ts
-const result = await useGetApi<Post[]>("jsonplaceholder", "posts", {
-  query: { q: term, _limit: 10 },
-});
+const result = await useGetApi<{ products: Product[]; total: number }>(
+  "dummyjson",
+  "searchProducts",
+  { query: { q: term, limit: 10 } },
+);
 ```
 
 ### usePost(apiName, endpointName, body?, urlOptions?)
@@ -310,7 +346,7 @@ argument, so `params` and `query` work exactly as in GET:
 ```ts
 import { usePost } from "katanakit-js";
 
-const result = await usePost<Post>("jsonplaceholder", "posts", {
+const result = await usePost<Post>("dummyjson", "posts", {
   title: "Hello World",
   body: "My first post",
   userId: 1,
@@ -338,7 +374,7 @@ rules as `usePost()`.
 ```ts
 import { usePut } from "katanakit-js";
 
-await usePut("jsonplaceholder", "postById", { title: "Updated" }, {
+await usePut("dummyjson", "postById", { title: "Updated" }, {
   params: { id: 1 },
 });
 ```
@@ -353,7 +389,7 @@ PATCH helper for partial updates.
 ```ts
 import { usePatch } from "katanakit-js";
 
-await usePatch("jsonplaceholder", "postById", { title: "New title" }, {
+await usePatch("dummyjson", "postById", { title: "New title" }, {
   params: { id: 1 },
 });
 ```
@@ -369,7 +405,7 @@ DELETE helper. It takes no body; pass identifiers through `params` or `query`.
 ```ts
 import { useDelete } from "katanakit-js";
 
-await useDelete("jsonplaceholder", "postById", { params: { id: 1 } });
+await useDelete("dummyjson", "postById", { params: { id: 1 } });
 ```
 
 **Real use case** — delete the row from a list, then branch on `result.ok` to
@@ -385,6 +421,241 @@ in the current API. For any method without a helper, call
 ```ts
 const result = await useFetch("myApi", "corsProbe", { method: "OPTIONS" });
 ```
+
+## Full CRUD, end to end
+
+The complete cycle on one resource, with the real DummyJSON post shape
+(`id`, `title`, `body`, `tags`, `reactions`, `views`, `userId`). Every step
+returns the same `FetchResult<T>`, so the error branch never changes shape:
+
+```ts
+import {
+  defineApiConfig,
+  useDelete,
+  useGetApi,
+  usePatch,
+  usePost,
+  usePut,
+} from "katanakit-js";
+
+defineApiConfig({
+  dummyjson: {
+    baseUri: "https://dummyjson.com",
+    endpoints: {
+      posts: "/posts",
+      postById: "/posts/:id",
+      addPost: "/posts/add",
+    },
+  },
+});
+
+interface Post {
+  id: number;
+  title: string;
+  body: string;
+  tags: string[];
+  views: number;
+  userId: number;
+}
+
+// 1. CREATE — POST /posts/add returns the new resource (id assigned).
+const created = await usePost<Post>("dummyjson", "addPost", {
+  title: "Shipping Safe Results",
+  body: "A guide to error-free HTTP.",
+  userId: 5,
+});
+if (!created.ok) return report(created.error);
+
+// 2. READ ONE — GET /posts/:id
+const fetched = await useGetApi<Post>("dummyjson", "postById", { params: { id: 1 } });
+if (!fetched.ok) return report(fetched.error);
+console.log(fetched.data.title);
+
+// 3. UPDATE — PUT replaces the whole resource.
+const replaced = await usePut<Post>(
+  "dummyjson",
+  "postById",
+  { ...fetched.data, title: "Shipping Safe Results (v2)" },
+  { params: { id: 1 } },
+);
+if (!replaced.ok) return report(replaced.error);
+
+// 4. PARTIAL UPDATE — PATCH sends only the changed field.
+const patched = await usePatch<Post>(
+  "dummyjson",
+  "postById",
+  { title: "Shipping Safe Results (final)" },
+  { params: { id: 1 } },
+);
+if (!patched.ok) return report(patched.error);
+
+// 5. DELETE — the payload echoes the removed resource.
+const deleted = await useDelete<Post & { isDeleted: boolean }>("dummyjson", "postById", {
+  params: { id: 1 },
+});
+if (deleted.ok) console.log(deleted.data.id, deleted.data.isDeleted); // 1 true
+
+// 6. LIST — pagination through `limit` and `skip`.
+const page = await useGetApi<{ posts: Post[]; total: number; skip: number; limit: number }>(
+  "dummyjson",
+  "posts",
+  { query: { limit: 10, skip: 0 } },
+);
+if (page.ok) console.log(page.data.posts.length, "of", page.data.total); // 10 of 251
+```
+
+Two things worth knowing about this sandbox: writes are **simulated** — the
+API echoes a coherent response (`id: 252`, `isDeleted: true`) without storing
+anything — and `PATCH` merges the field you send while `PUT` expects the whole
+resource. Both behaviours match a real backend, which is exactly why the
+example is useful. For a full `PUT`, spread the fetched resource like step 3
+does.
+
+## GraphQL and Apollo
+
+GraphQL is one POST away: a single request to one endpoint carries a `query`
+plus `variables`, and the response contains **exactly the shape you asked
+for** — several related resources in one round trip, with no over-fetching and
+no `?include=` gymnastics. The toolkit makes the call without any new
+dependency; Apollo Client is the step up when the whole app speaks GraphQL.
+
+### Option A — the toolkit makes the call
+
+Point an API at the GraphQL endpoint and post `{ query, variables }`. This is
+the same `usePost()` used above, so the Safe Result, headers and `transform`
+hooks all behave identically:
+
+```ts
+defineApiConfig({
+  countries: {
+    baseUri: "https://countries.trevorblades.com",
+    endpoints: { graphql: "/graphql" },
+  },
+});
+
+interface CountryDetail {
+  country: {
+    name: string;
+    capital: string;
+    currency: string;
+    languages: { name: string }[];
+  };
+}
+
+const result = await usePost<{ data: CountryDetail }>("countries", "graphql", {
+  query: `
+    query Country($code: ID!) {
+      country(code: $code) {
+        name
+        capital
+        currency
+        languages { name }
+      }
+    }
+  `,
+  variables: { code: "ES" },
+});
+
+if (result.ok) {
+  const { country } = result.data.data;
+  console.log(country.name, country.capital); // "Spain" "Madrid"
+}
+```
+
+The response is `unknown` until you prove its shape — validate at the boundary
+exactly like any REST payload, and a schema change upstream becomes a field
+error instead of a runtime surprise:
+
+```ts
+import { useValidate } from "katanakit-js";
+import { z } from "zod";
+
+const parsed = useValidate(
+  z.object({
+    data: z.object({
+      country: z.object({
+        name: z.string(),
+        capital: z.string(),
+        currency: z.string().nullable(),
+        languages: z.array(z.object({ name: z.string() })),
+      }),
+    }),
+  }),
+  result.data,
+);
+if (parsed.ok) useCountry(parsed.data.data.country);
+```
+
+### Option B — Apollo Client
+
+Reach for [Apollo Client](https://www.apollographql.com/docs/react) when
+GraphQL is the app's primary data layer and you want its normalized cache,
+fragments, subscriptions, optimistic updates and devtools:
+
+```bash
+npm install @apollo/client graphql
+```
+
+```tsx
+import { ApolloClient, ApolloProvider, gql, InMemoryCache, useQuery } from "@apollo/client";
+
+const client = new ApolloClient({
+  uri: "https://countries.trevorblades.com/graphql",
+  cache: new InMemoryCache(),
+});
+
+const COUNTRY = gql`
+  query Country($code: ID!) {
+    country(code: $code) {
+      name
+      capital
+      currency
+    }
+  }
+`;
+
+function CountryCard({ code }: { code: string }) {
+  const { data, loading, error } = useQuery(COUNTRY, { variables: { code } });
+  if (loading) return <p>Loading…</p>;
+  if (error) return <p role="alert">{error.message}</p>;
+  return (
+    <p>
+      {data.country.name} — {data.country.capital} ({data.country.currency})
+    </p>
+  );
+}
+
+export function App() {
+  return (
+    <ApolloProvider client={client}>
+      <CountryCard code="ES" />
+    </ApolloProvider>
+  );
+}
+```
+
+Apollo and the toolkit do not compete: both sit on the global `fetch`, the
+registry you registered above keeps working for the REST APIs, and you can
+route one endpoint or the other per screen. The toolkit deliberately does not
+bundle Apollo — it is an optional client, like React itself.
+
+### REST or GraphQL?
+
+| | REST (this client) | GraphQL (Apollo) |
+| --- | --- | --- |
+| Shape of the response | fixed by the endpoint | chosen by the query |
+| Related resources | one request each, or an `?include=` enum | one query, one round trip |
+| Caching | `QueryClient` + your keys | normalized cache, free |
+| Errors | `{ ok, error, status }` Safe Results | `error` per operation, `data` may be partial |
+| Cost | a URL per resource | a client library and a schema to learn |
+| Best when | a few stable endpoints, boring data | many entities the UI composes differently each screen |
+
+They mix: keep `useGetApi()` for the stable REST APIs — auth, uploads, health —
+and let Apollo own the screens where one view reads six related entities.
+
+> Serving your own GraphQL? The client side does not change: whatever your
+> schema is built on (schema-first, code-first, Prisma-backed resolvers), the
+> request is still `POST { query, variables }` and Option A applies unchanged.
 
 ## Configuration
 
@@ -411,18 +682,18 @@ interface UrlOptions {
 import { defineApiConfig, useGetApi } from "katanakit-js";
 
 defineApiConfig({
-  pokeapi: {
-    baseUri: "https://pokeapi.co/api/v2",
-    endpoints: { pokemons: "/pokemon/" },
-    defaultQueryParams: { pokemons: { limit: 20 } },
+  dummyjson: {
+    baseUri: "https://dummyjson.com",
+    endpoints: { products: "/products" },
+    defaultQueryParams: { products: { limit: 20 } },
   },
 });
 
-await useGetApi("pokeapi", "pokemons", { query: { offset: 40 } });
-// → /pokemon/?limit=20&offset=40
+await useGetApi("dummyjson", "products", { query: { skip: 40 } });
+// → /products?limit=20&skip=40
 
-await useGetApi("pokeapi", "pokemons", { query: { limit: 5 }, ignoreDefaultQuery: true });
-// → /pokemon/?limit=5
+await useGetApi("dummyjson", "products", { query: { limit: 5 }, ignoreDefaultQuery: true });
+// → /products?limit=5
 ```
 
 ### RequestInit passthrough
@@ -449,19 +720,19 @@ be async. If it throws, the request is still a failed result:
 `data: null`.
 
 ```ts
-interface PokemonPage {
-  names: string[];
+interface ProductTitles {
+  titles: string[];
 }
 
-const result = await useFetch<PokemonPage>("pokeapi", "pokemons", {
+const result = await useFetch<ProductTitles>("dummyjson", "products", {
   query: { limit: 20 },
   transform: (body) => {
-    const { results } = body as { results: { name: string }[] };
-    return { names: results.map((p) => p.name) };
+    const { products } = body as { products: { title: string }[] };
+    return { titles: products.map((product) => product.title) };
   },
 });
 
-if (result.ok) console.log(result.data.names);
+if (result.ok) console.log(result.data.titles);
 ```
 
 **Real use case** — API normalization: keep the raw transport untouched and map
@@ -566,10 +837,10 @@ import { FetchApiManager } from "katanakit-js";
 const http = FetchApiManager.getInstance();
 
 http.useInit({
-  pokeapi: { baseUri: "https://pokeapi.co/api/v2", endpoints: { byId: "/pokemon/:id/" } },
+  dummyjson: { baseUri: "https://dummyjson.com", endpoints: { byId: "/products/:id" } },
 });
 
-const result = await http.useFetch<Pokemon>("pokeapi", "byId", { params: { id: 25 } });
+const result = await http.useFetch<Product>("dummyjson", "byId", { params: { id: 1 } });
 ```
 
 Instance methods, in one table:
