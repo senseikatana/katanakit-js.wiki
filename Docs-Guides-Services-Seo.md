@@ -740,4 +740,4 @@ result yourself. Generating the feed body is a separate concern — see
 - [Astro adapter](Docs-Guides-Services-Astro-adapter) — the Astro-specific entry points, including SEO re-exports.
 - [RSS](Docs-Guides-Services-Rss) — build the feed body that the autodiscovery link points to.
 - [NestJS adapter](Docs-Guides-Nestjs) — wire the toolkit into a Nest application.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

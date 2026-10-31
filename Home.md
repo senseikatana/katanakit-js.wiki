@@ -9,8 +9,8 @@ so a Vue app never pulls React, and a server build never pulls the DOM.
 [Documentation](Docs-index) ·
 [Getting started](Docs-Guides-Getting-started) ·
 [Tutorial](Docs-Tutorials-First-api-client) ·
-[API reference](https://docs.senseikatana.com/api/) ·
-[Changelog](https://docs.senseikatana.com/changelog) ·
+[API reference](https://senseikatana.com/en/docs/api/) ·
+[Changelog](https://senseikatana.com/en/docs/changelog) ·
 [Release history](https://github.com/senseikatana/katanakit-js/blob/main/CHANGELOG.md)
 
 ---
@@ -399,7 +399,7 @@ The site follows [Diátaxis](https://diataxis.fr): one page, one kind.
 | --- | --- | --- |
 | Tutorial | [first-api-client](Docs-Tutorials-First-api-client) | You are learning the toolkit end to end |
 | How-to | [guides](Docs-Guides-Getting-started) | You know the goal and need the steps |
-| Reference | [API reference](https://docs.senseikatana.com/api/) | You need exact signatures |
+| Reference | [API reference](https://senseikatana.com/en/docs/api/) | You need exact signatures |
 | Explanation | [why KatanaKit](Docs-Explanation-Why-katanakit) · [decisions](Docs-Explanation-Decisions-index) | You want the reasoning behind a choice |
 
 Architecture decisions are recorded as ADRs and are never rewritten — see the

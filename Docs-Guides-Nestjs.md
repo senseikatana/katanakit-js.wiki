@@ -1062,4 +1062,4 @@ it("rejects a member with 403", () => {
   sharing the same query client.
 - [Express Server](Docs-Guides-Services-Express-server) — the Express variant of the
   capability guard.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

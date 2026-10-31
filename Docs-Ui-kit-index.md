@@ -93,6 +93,8 @@ the same primitives the toolkit already guarantees.
 ## Read next
 
 - [Components](Docs-Ui-kit-Components-Button) — button, input, card, badge, alert and toast foundations.
+- [Tailwind Components](Docs-Ui-kit-Tailwind-components-index) — 592 Tailwind CSS 4 snippets in HTML and React TSX.
+- [HyperUI](Docs-Ui-kit-Hyperui) — free Tailwind catalog, vendored with live previews.
 - [SCSS framework](Docs-Ui-kit-Css-index) — the framework behind the kit (vendored from `katanakit-css@0.12.5`): tokens, utilities, mixins and API reference.
 - [Testing](Docs-Ui-kit-Testing) — the two suites that cover the kit, and what only a browser can prove.
 - [Architecture](Docs-Ui-kit-Architecture) — layers, theming, distribution and patterns.

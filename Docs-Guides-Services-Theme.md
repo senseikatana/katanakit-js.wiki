@@ -416,4 +416,4 @@ path for buttons, selects, cookies and third-party widgets.
 - [Storage](Docs-Guides-Services-Storage) — the localStorage persistence mechanics behind `storageKey`.
 - [Viewport](Docs-Guides-Services-Viewport) — one-shot media queries, including `usePrefersDarkMode()`.
 - [Dark Mode (CSS)](Docs-Ui-kit-Css-Core-Dark-mode) — the `theme("dark")` mixin that styles `[data-theme="dark"]`.
-- [API Reference](https://docs.senseikatana.com/api/functions/useInitTheme) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/functions/useInitTheme) — every export, generated from source.

@@ -464,4 +464,4 @@ afterEach(() => {
   how often pool tasks are dispatched.
 - [Filesystem](Docs-Guides-Filesystem) — read the CSV files and binary assets that
   `useRun()` processes.
-- [API Reference](https://docs.senseikatana.com/api/) — every export on this page, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export on this page, generated from source.

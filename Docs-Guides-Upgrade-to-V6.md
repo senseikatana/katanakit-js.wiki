@@ -153,4 +153,4 @@ Move these now and the next major is a package bump.
    `useBuildUrl`.
 5. Run your test suite — nothing else in v6 changes behaviour.
 
-Full detail per release: [changelog](https://docs.senseikatana.com/changelog).
+Full detail per release: [changelog](https://senseikatana.com/en/docs/changelog).

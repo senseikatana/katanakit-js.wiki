@@ -387,4 +387,4 @@ and preview builds work without any YouTube credentials.
   tables, failure modes and response headers for the four RSS helpers.
 - [SEO](Docs-Guides-Services-Seo) — `SiteConfig`, `useSeoMeta()` and the head
   pipeline that embeds the autodiscovery link.
-- [API Reference](https://docs.senseikatana.com/api/) — every export on this page, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export on this page, generated from source.

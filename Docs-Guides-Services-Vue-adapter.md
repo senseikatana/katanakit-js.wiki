@@ -607,4 +607,4 @@ available) or the owning scope is your responsibility.
   `useGetApi()` and the Safe Result consumed by `useRequest()`.
 - [Framework Adapters](Docs-Guides-Framework-adapters) — the same surface across
   React, Solid, Svelte and Angular.
-- [API Reference](https://docs.senseikatana.com/api/) — every export generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export generated from source.

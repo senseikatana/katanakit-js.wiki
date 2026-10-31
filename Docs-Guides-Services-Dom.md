@@ -521,4 +521,4 @@ degrades or no-ops without a `document`.
 - [Watch](Docs-Guides-Watch) — reactive `MutationObserver` wrapper for DOM changes.
 - [Storage](Docs-Guides-Services-Storage) — persist UI state like dismissed banners.
 - [Theme](Docs-Guides-Services-Theme) — the themed cousin of `useGetRoot()`.
-- [API Reference](https://docs.senseikatana.com/api/variables/useQuerySelector) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/variables/useQuerySelector) — every export, generated from source.

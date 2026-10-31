@@ -418,4 +418,4 @@ export const pr = `${lift.exercise}: ${useToPounds(lift.weightKg)} lb × ${lift.
   every converter delegates to, plus currency, date and text formatting.
 - [Geometry](Docs-Guides-Services-Geometry) — area, perimeter and volume helpers
   to pair with the centimeter and inch conversions.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

@@ -376,4 +376,4 @@ async function uniqueSlug(title: string): Promise<string> {
   in `useAttempt()` at application boundaries.
 - [Formatter](Docs-Guides-Services-Formatter) — the other string-focused service,
   which links back to `useSlugify()`.
-- [API Reference](https://docs.senseikatana.com/api/) — every export on this page, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export on this page, generated from source.

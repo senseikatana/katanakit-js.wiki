@@ -30,7 +30,7 @@ import { useGetApi } from "katanakit-js";
 useGetApi("pokeapi", "pokemonById", { params: { id: 25 } });
 ```
 
-The [API Reference](https://docs.senseikatana.com/api/) is generated from the source; the pages below are
+The [API Reference](https://senseikatana.com/en/docs/api/) is generated from the source; the pages below are
 the hand-written reference companion: an overview paragraph, a quick example
 and one section per method with runnable examples.
 

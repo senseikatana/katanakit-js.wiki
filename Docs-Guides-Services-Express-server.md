@@ -732,4 +732,4 @@ capability checks.
   guard's 401/403 bodies.
 - [Framework Adapters](Docs-Guides-Framework-adapters) — the client-side adapters
   that consume the API this server exposes.
-- [API Reference](https://docs.senseikatana.com/api/) — every export on this page, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export on this page, generated from source.

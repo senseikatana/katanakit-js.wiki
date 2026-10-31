@@ -9,4 +9,4 @@ Browse the KatanaKit guides, tutorials, design notes and UI Kit references.
 - [Explanation and decisions](Docs-Explanation-index)
 - [UI Kit](Docs-Ui-kit-index)
 
-The complete documentation site and generated API reference are available at [docs.senseikatana.com](https://docs.senseikatana.com/).
+The complete documentation site and generated API reference are available at [senseikatana.com/en/docs](https://senseikatana.com/en/docs/).

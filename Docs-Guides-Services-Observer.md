@@ -596,4 +596,4 @@ If you are watching **Vue state** rather than the DOM, the
 - [DOM](Docs-Guides-Services-Dom) — selectors, events and safe attribute writes used to build observer targets.
 - [Viewport](Docs-Guides-Services-Viewport) — one-shot viewport reads and media queries for layout breakpoints.
 - [Generic Watch](Docs-Guides-Watch) — reactive watcher for Vue state, the state-layer complement to DOM observation.
-- [API Reference](https://docs.senseikatana.com/api/) — every export on this page, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export on this page, generated from source.

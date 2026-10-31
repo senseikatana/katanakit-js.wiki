@@ -229,4 +229,4 @@ Frankfurter client on top of the kit's HTTP API.
   source is a port and the adapter lives in `src/infrastructure/`.
 - [ADR-0014: Frankfurter/ECB rates behind a provider port](Docs-Explanation-Decisions-Adr-0014-frankfurter-ecb-rates) —
   the decision record behind the default source.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

@@ -515,4 +515,4 @@ fallback and picks up the persisted value in the browser.
   invalidation built on top of these primitives.
 - [Storage](Docs-Guides-Services-Storage) — the backend behind
   `useCreateStorageSignal()`, including SSR scoping.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

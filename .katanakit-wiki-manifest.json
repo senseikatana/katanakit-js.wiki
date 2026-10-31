@@ -128,6 +128,10 @@
     "Docs-Ui-kit-Inventory.md",
     "Docs-Ui-kit-Llm-files.md",
     "Docs-Ui-kit-Roadmap.md",
+    "Docs-Ui-kit-Tailwind-components-Catalog.md",
+    "Docs-Ui-kit-Tailwind-components-Features.md",
+    "Docs-Ui-kit-Tailwind-components-index.md",
+    "Docs-Ui-kit-Tailwind-components-Shared.md",
     "Docs-Ui-kit-Testing.md",
     "Examples-Assistant-README.md",
     "Examples-Assistant-Knowledge-base.md",
@@ -135,6 +139,7 @@
     "Examples-Query-README.md",
     "Examples-Seed-README.md",
     "Packages-Ui-README.md",
+    "Packages-Ui-Tailwind-README.md",
     "_Sidebar.md"
   ]
 }

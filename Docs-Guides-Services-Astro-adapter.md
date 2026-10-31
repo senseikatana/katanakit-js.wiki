@@ -786,4 +786,4 @@ the generated tag HTML into `<head>` with `set:html`.
   adapter, with their full options and fail-fast rules.
 - [Framework Adapters](Docs-Guides-Framework-adapters) — the query/reactivity
   adapters for React, Solid, Svelte, Angular, Vue and Nuxt.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

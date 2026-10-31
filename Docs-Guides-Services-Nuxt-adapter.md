@@ -461,4 +461,4 @@ consequences (page reset, analytics event, refetch) from a single callback.
 - [Error Handling](Docs-Guides-Errors) — `useAttempt`, `useErrorNormalize` and the `ApiError` shape behind `error.status`.
 - [Vue Adapter](Docs-Guides-Services-Vue-adapter) — the composables that live outside this server-focused subpath.
 - [Framework Adapters](Docs-Guides-Framework-adapters) — how the Nuxt adapter fits next to the React, Solid, Svelte, Angular and Vue entries.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

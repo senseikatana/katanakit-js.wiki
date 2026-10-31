@@ -347,4 +347,4 @@ methods.
 - [DOM](Docs-Guides-Services-Dom) — composes storage for dismissible banners.
 - [Error Handling](Docs-Guides-Errors) — `useTryJsonParse()`, the parser behind `useGetStorage()`.
 - [Query Client](Docs-Guides-Query-client) — caching and persisting server state.
-- [API Reference](https://docs.senseikatana.com/api/functions/useGetStorage) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/functions/useGetStorage) — every export, generated from source.

@@ -205,4 +205,4 @@ counterparts.
   every helper above applies directly to the result.
 - [Error Handling](Docs-Guides-Errors) — `useGet` returns Safe Results, which is why
   nullish collections reach these helpers in the first place.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

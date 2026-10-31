@@ -9,7 +9,7 @@ that lets you read any service in the kit the same way, whether it is
 
 This page explains why the vocabulary exists and where its seams are. For the
 tasks, see the [guides](Docs-Guides-Services-index); for exact signatures, the
-[API Reference](https://docs.senseikatana.com/api/).
+[API Reference](https://senseikatana.com/en/docs/api/).
 
 ## The shape of a service
 

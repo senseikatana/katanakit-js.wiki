@@ -687,4 +687,4 @@ yourself.
 - [DOM](Docs-Guides-Services-Dom) — selectors, attributes, classes and events.
 - [Watch](Docs-Guides-Watch) — framework-agnostic reactive watcher for Vue and Nuxt.
 - [Timing](Docs-Guides-Services-Timing) — debounce and throttle for the scroll listeners shown above.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

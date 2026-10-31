@@ -602,5 +602,5 @@ global `fetch`, and leave the real registry untouched.
   results through `useSafeQueryFn()`.
 - [Framework Adapters](Docs-Guides-Framework-adapters) — reactive `useQuery` /
   `useMutation` bindings per framework.
-- [API Reference](https://docs.senseikatana.com/api/classes/FetchApiManager) — the class generated from
+- [API Reference](https://senseikatana.com/en/docs/api/classes/FetchApiManager) — the class generated from
   source.

@@ -109,4 +109,4 @@ None of these are import-breaking, but they change what your code does:
 5. Revisit anything relying on redirects being followed.
 6. Run your test suite.
 
-Full detail per release: [changelog](https://docs.senseikatana.com/changelog).
+Full detail per release: [changelog](https://senseikatana.com/en/docs/changelog).

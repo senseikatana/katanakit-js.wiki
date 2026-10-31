@@ -406,4 +406,4 @@ predictable request budget.
   into `useThrottle*()`.
 - [Dates](Docs-Guides-Services-Dates) — format durations and timestamps around your
   timers.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

@@ -331,4 +331,4 @@ throwing, and validate the parsed shape with a schema before using it.
 - [Generator](Docs-Guides-Services-Generator) — `useSlugify()` and other string
   generators.
 - [Errors & Results](Docs-Guides-Errors) — `useTryJsonParse()` and Safe Results.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

@@ -541,4 +541,4 @@ return {
 
 - [Formatter](Docs-Guides-Services-Formatter) — numbers, currencies and strings, with the same `Locale` union.
 - [Timing](Docs-Guides-Services-Timing) — measuring elapsed time and debouncing, the duration counterpart to date arithmetic.
-- [API Reference](https://docs.senseikatana.com/api/classes/DatesService) — the singleton facade and every wrapper, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/classes/DatesService) — the singleton facade and every wrapper, generated from source.

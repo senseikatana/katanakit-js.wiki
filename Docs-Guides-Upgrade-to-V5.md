@@ -9,7 +9,7 @@ npm install katanakit-js@^5
 ## Breaking changes
 
 None. The 5.x series carries no `Breaking` entries in the
-[changelog](https://docs.senseikatana.com/changelog): 5.0.0 was a version-alignment release (GitHub tag
+[changelog](https://senseikatana.com/en/docs/changelog): 5.0.0 was a version-alignment release (GitHub tag
 only, superseded hours later by 5.0.1) and everything after it was additive.
 
 ## Behaviour change worth knowing
@@ -50,7 +50,7 @@ changes.
   framework-agnostic `useButton`/`useInput`/`useCard`/`useBadge`/`useAlert`
   styled by `katanakit-css`. Not published to npm yet.
 - **Docs moved to VitePress** (5.2.0) — sources live in `docs/` and are served
-  at `docs.senseikatana.com/*`. Old `/docs/*` links redirect.
+  at `senseikatana.com/en/docs/*`. Old `/docs/*` links redirect.
 
 ## Migration checklist
 

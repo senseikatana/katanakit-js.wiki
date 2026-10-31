@@ -743,4 +743,4 @@ Request summary:
   same Safe Result rules.
 - [Bun Adapter](Docs-Guides-Bun-adapter) — the native `Bun.serve` route
   table alternative to Hono.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

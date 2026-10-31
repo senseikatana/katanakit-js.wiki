@@ -133,6 +133,10 @@
   * [Inventory](Docs-Ui-kit-Inventory)
   * [LLM files](Docs-Ui-kit-Llm-files)
   * [Roadmap](Docs-Ui-kit-Roadmap)
+  * [Catalog](Docs-Ui-kit-Tailwind-components-Catalog)
+  * [Features](Docs-Ui-kit-Tailwind-components-Features)
+  * [Tailwind Components](Docs-Ui-kit-Tailwind-components-index)
+  * [Shared UI](Docs-Ui-kit-Tailwind-components-Shared)
   * [Testing](Docs-Ui-kit-Testing)
 
 * **Examples and packages**
@@ -142,3 +146,4 @@
   * [Query examples](Examples-Query-README)
   * [Seed data example](Examples-Seed-README)
   * [@katanakit/ui](Packages-Ui-README)
+  * [Tailwind components](Packages-Ui-Tailwind-README)

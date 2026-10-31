@@ -436,4 +436,4 @@ it into capacity with a single call.
 
 - [Formatter](Docs-Guides-Services-Formatter) — locale-aware formatting for numbers, dates and currency.
 - [Converter](Docs-Guides-Services-Converter) — unit conversions to pair with area and volume results.
-- [API Reference](https://docs.senseikatana.com/api/variables/GeometryUtils) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/variables/GeometryUtils) — every export, generated from source.

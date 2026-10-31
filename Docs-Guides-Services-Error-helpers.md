@@ -445,4 +445,4 @@ function assertAge(age: number) {
   response bodies with `useTryJsonParse()`.
 - [Logger](Docs-Guides-Services-Logger) — where `useErrorCustom()` payloads usually
   end up.
-- [API Reference](https://docs.senseikatana.com/api/) — every export, generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

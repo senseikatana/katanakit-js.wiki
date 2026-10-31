@@ -54,7 +54,7 @@ type in the library: the strategy contracts (`StorageStrategy`, `ICryptoStrategy
 `IUuidStrategy`), the facade interfaces (`IFetchApiManager`, `IFormatterService`,
 `IRssService`, …) and every shared type (`LogLevel`, `Currency`, `FetchResult`,
 `ApiError`, …). The complete inventory lives in the
-[API Reference](https://docs.senseikatana.com/api/#interfaces).
+[API Reference](https://senseikatana.com/en/docs/api/#interfaces).
 
 Services implement these contracts; adapters consume them. Domain rules never
 reach for concrete `window` globals or provider SDKs directly; `http.service.ts`

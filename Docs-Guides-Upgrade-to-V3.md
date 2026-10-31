@@ -73,4 +73,4 @@ migration file to the next `migrate dev` run.
 3. Rename every `db.public.User` to `db.public.Account`.
 4. Run your test suite.
 
-Full detail per release: [changelog](https://docs.senseikatana.com/changelog).
+Full detail per release: [changelog](https://senseikatana.com/en/docs/changelog).

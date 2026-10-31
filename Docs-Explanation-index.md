@@ -16,4 +16,4 @@ it — with the full picture.
   decisions with consequences: what was chosen, and what it costs.
 
 Task-oriented pages live in the [Guides](Docs-Guides-Services-index) section; exact
-facts live in the generated [API Reference](https://docs.senseikatana.com/api/).
+facts live in the generated [API Reference](https://senseikatana.com/en/docs/api/).

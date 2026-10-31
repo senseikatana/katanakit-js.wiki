@@ -21,7 +21,7 @@ migration guide. Each one answers the same three questions in the same order:
 > **Patch and minor releases never break**
 > Within a major, upgrades are `npm install katanakit-js@^6`. Breaking changes
 > only ever land in a `.0.0` release; the rest of the story lives in the
-> [changelog](https://docs.senseikatana.com/changelog).
+> [changelog](https://senseikatana.com/en/docs/changelog).
 
 ## Not sure where you are?
 

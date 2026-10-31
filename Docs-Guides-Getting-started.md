@@ -57,7 +57,7 @@ bundler or import map:
 | **Raw package file** | `https://cdn.jsdelivr.net/npm/katanakit-js/dist/index.js` | Needs a bundler or an [import map](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script/type/importmap) for `@js-temporal/polyfill`, `zod` and `@tanstack/query-core` |
 | **unpkg** | `https://unpkg.com/katanakit-js/dist/index.js` | Same caveat as the raw file |
 
-Pin a version in production (e.g. `katanakit-js@7.1.4/+esm`) instead of
+Pin a version in production (e.g. `katanakit-js@7.1.5/+esm`) instead of
 floating `@latest`. There is **no IIFE/UMD** build — only ESM
 (`"type": "module"`).
 
@@ -231,7 +231,7 @@ The site has four kinds of pages, one per reader need:
 | ---------------------------------------------------------- | ---------------------------------------------------------- |
 | **Learn by building**, step by step | [Tutorial: Your First API Client](Docs-Tutorials-First-api-client) |
 | **Do a specific task** — HTTP client, framework, filesystem, bots | [Guides](Docs-Guides-Services-index) — [HTTP Client](Docs-Guides-Services-Http-client), [Query Client](Docs-Guides-Query-client), [Filesystem](Docs-Guides-Filesystem), [Notion](Docs-Guides-Notion), [WordPress](Docs-Guides-Wordpress), [InsForge](Docs-Guides-Insforge), [Kitt assistant](Docs-Guides-Assistant) |
-| **Look up an exact fact** — signature, option, error code | [Service pages](Docs-Guides-Services-index) and the generated [API Reference](https://docs.senseikatana.com/api/) |
+| **Look up an exact fact** — signature, option, error code | [Service pages](Docs-Guides-Services-index) and the generated [API Reference](https://senseikatana.com/en/docs/api/) |
 | **Understand why** it is built this way | [Why KatanaKit](Docs-Explanation-Why-katanakit), [Architecture](Docs-Guides-Architecture), [Decisions (ADRs)](Docs-Explanation-Decisions-index) |
 
 The [Services overview](Docs-Guides-Services-index) lists every service with its one-line

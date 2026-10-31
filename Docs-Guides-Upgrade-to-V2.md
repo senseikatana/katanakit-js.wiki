@@ -69,4 +69,4 @@ documentation tree was dropped.
    calls explicit.
 3. Run your test suite.
 
-Full detail per release: [changelog](https://docs.senseikatana.com/changelog).
+Full detail per release: [changelog](https://senseikatana.com/en/docs/changelog).

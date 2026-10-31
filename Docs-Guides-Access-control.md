@@ -151,7 +151,7 @@ AccessService.getInstance().useSetStrategy(new FlatAccessStrategy());
 
 Under the flat strategy the built-in table must list each role's *complete*
 capability set, because nothing is inherited. Check
-[`useRoles()`](https://docs.senseikatana.com/api/) for the resolved registry before relying on it.
+[`useRoles()`](https://senseikatana.com/en/docs/api/) for the resolved registry before relying on it.
 
 ## Subjects can hold several roles
 
@@ -380,4 +380,4 @@ actually use.
   the guard.
 - [ADR-0008](Docs-Explanation-Decisions-Adr-0008-access-is-three-orthogonal-axes) —
   why the axes are split this way.
-- [API Reference](https://docs.senseikatana.com/api/classes/AccessService) — generated from source.
+- [API Reference](https://senseikatana.com/en/docs/api/classes/AccessService) — generated from source.
