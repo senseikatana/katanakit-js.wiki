@@ -9,6 +9,7 @@
   * [Better Auth](Docs-Guides-Better-auth)
   * [Bun Adapter](Docs-Guides-Bun-adapter)
   * [Currency Conversion](Docs-Guides-Currency)
+  * [Drizzle ORM](Docs-Guides-Drizzle)
   * [Faker (seed data)](Docs-Guides-Faker)
   * [Filesystem (Node/Bun)](Docs-Guides-Filesystem)
   * [Framework Adapters](Docs-Guides-Framework-adapters)
