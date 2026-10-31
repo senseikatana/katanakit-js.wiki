@@ -7,6 +7,7 @@
   * [Access Control](Docs-Guides-Access-control)
   * [Assistant (Kitt)](Docs-Guides-Assistant)
   * [Better Auth](Docs-Guides-Better-auth)
+  * [Bulma + TailwindCSS Integration Guide](Docs-Guides-Bulma-tailwind-integration)
   * [Bun Adapter](Docs-Guides-Bun-adapter)
   * [Currency Conversion](Docs-Guides-Currency)
   * [Drizzle ORM](Docs-Guides-Drizzle)
