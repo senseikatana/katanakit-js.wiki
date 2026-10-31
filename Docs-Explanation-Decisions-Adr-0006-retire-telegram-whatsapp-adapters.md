@@ -70,6 +70,6 @@ which the assistant adapter already required.
 ## Links
 
 - [ADR-0003 — adapter subpath exports](Docs-Explanation-Decisions-Adr-0003-adapter-subpath-exports)
-- [Architecture](Docs-Guides-Architecture) — the exports map in context.
+- [Architecture](Docs-Start-Architecture) — the exports map in context.
 - [Assistant (Kitt)](Docs-Guides-Assistant) — the surviving REST channel.
 - [Upgrade to v6](Docs-Guides-Upgrade-to-V6) — the v6 rename tables, annotated.

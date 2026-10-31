@@ -31,12 +31,12 @@ effects on import and a minimal install — hold without audit.
 
 **Worse.** The import path differs per adapter and there is no "kitchen sink"
 entry; nothing is discoverable from the main barrel, so docs must carry the
-map (the [entry-point list](Docs-Guides-Getting-started#import-entry-points) is
+map (the [entry-point list](Docs-Start-Getting-started#import-entry-points) is
 it). Adding an adapter means touching `package.json`, the docs and examples
 in the same change — by design, since that is the change the reviewer must
 see.
 
 ## Links
 
-- [Getting Started — import entry points](Docs-Guides-Getting-started#import-entry-points)
-- [Architecture](Docs-Guides-Architecture) — the exports map in context.
+- [Getting Started — import entry points](Docs-Start-Getting-started#import-entry-points)
+- [Architecture](Docs-Start-Architecture) — the exports map in context.

@@ -17,7 +17,7 @@ choice from an oversight **before** changing it.
 Approved records are never rewritten. If the team changes its mind, a new
 record is written and the old one is marked *superseded by* it — like a new
 log entry that does not cross out the previous one. Nothing here is an
-implementation detail: the [Architecture](Docs-Guides-Architecture) page and the
+implementation detail: the [Architecture](Docs-Start-Architecture) page and the
 [API Reference](https://senseikatana.com/en/docs/api/) cover those.
 
 ## Records

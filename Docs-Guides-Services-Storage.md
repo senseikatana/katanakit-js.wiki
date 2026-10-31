@@ -12,7 +12,7 @@ the browser, in private mode and on the server. Three design rules apply:
    Result here: persistence is best-effort by contract.
 2. **JSON by convention** — plain strings are stored verbatim; every other
    value is serialized with `JSON.stringify`. Reads go through
-   [`useTryJsonParse()`](Docs-Guides-Errors), and values that are not valid JSON
+   [`useTryJsonParse()`](Docs-Start-Errors), and values that are not valid JSON
    fall back to the raw string (the legacy contract for keys written by other
    code).
 3. **SSR-safe with request isolation** — outside the browser the module falls
@@ -345,6 +345,6 @@ methods.
 - [Theme](Docs-Guides-Services-Theme) — theme modes persisted through storage.
 - [Reactive](Docs-Guides-Services-Reactive) — `useCreateStorageSignal()` wraps these helpers into a signal that writes through to storage.
 - [DOM](Docs-Guides-Services-Dom) — composes storage for dismissible banners.
-- [Error Handling](Docs-Guides-Errors) — `useTryJsonParse()`, the parser behind `useGetStorage()`.
+- [Error Handling](Docs-Start-Errors) — `useTryJsonParse()`, the parser behind `useGetStorage()`.
 - [Query Client](Docs-Guides-Query-client) — caching and persisting server state.
 - [API Reference](https://senseikatana.com/en/docs/api/functions/useGetStorage) — every export, generated from source.

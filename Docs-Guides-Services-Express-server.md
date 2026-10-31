@@ -728,7 +728,7 @@ capability checks.
   as a Nest `CanActivate` guard.
 - [HTTP Client](Docs-Guides-Services-Http-client) — call outbound APIs from your
   route handlers with Safe Results.
-- [Errors](Docs-Guides-Errors) — the `{ ok, data, error }` shape reused by the
+- [Errors](Docs-Start-Errors) — the `{ ok, data, error }` shape reused by the
   guard's 401/403 bodies.
 - [Framework Adapters](Docs-Guides-Framework-adapters) — the client-side adapters
   that consume the API this server exposes.

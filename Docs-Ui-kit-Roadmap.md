@@ -68,5 +68,5 @@ block using only the LLM files.
 
 ## Related
 
-- [Toolkit roadmap](Docs-Guides-Roadmap) — core services and adapters.
+- [Toolkit roadmap](Docs-Start-Roadmap) — core services and adapters.
 - [Inventory](Docs-Ui-kit-Inventory) — the full planned surface.

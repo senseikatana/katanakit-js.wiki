@@ -47,6 +47,6 @@ would split the error story in two.
 
 ## Links
 
-- [Error Handling](Docs-Guides-Errors) — the contract and its helpers in practice.
+- [Error Handling](Docs-Start-Errors) — the contract and its helpers in practice.
 - [HTTP Client](Docs-Guides-Services-Http-client) — where Safe Results are most visible.
 - [Query Client](Docs-Guides-Query-client) — the exception-expecting bridge.

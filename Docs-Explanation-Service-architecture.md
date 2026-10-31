@@ -151,7 +151,7 @@ Not everything is a Singleton, and the exceptions are named:
 
 ## Where to go next
 
-- [Architecture](Docs-Guides-Architecture) — the hexagonal layering those rules
+- [Architecture](Docs-Start-Architecture) — the hexagonal layering those rules
   describe.
 - [Currency conversion](Docs-Guides-Currency) — the guide for the worked example.
 - [Decision records](Docs-Explanation-Decisions-index) — the costs behind each choice.

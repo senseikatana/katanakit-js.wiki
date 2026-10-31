@@ -207,11 +207,11 @@ first and second are the same object: true
 You built the whole loop: register → call → branch on failure → validate →
 cache. From here:
 
-- **Do a concrete task** → [How-to guides](Docs-Guides-Getting-started) — add auth
+- **Do a concrete task** → [How-to guides](Docs-Start-Getting-started) — add auth
   headers, use the client inside Astro/Express/Nuxt, set up a filesystem
   script.
 - **Look up an exact fact** → the [HTTP Client](Docs-Guides-Services-Http-client)
   page and the generated [API Reference](https://senseikatana.com/en/docs/api/).
-- **Understand the design** → [Error Handling](Docs-Guides-Errors) and the
+- **Understand the design** → [Error Handling](Docs-Start-Errors) and the
   decision behind it,
   [ADR-0001: Safe Results instead of exceptions](Docs-Explanation-Decisions-Adr-0001-safe-results).

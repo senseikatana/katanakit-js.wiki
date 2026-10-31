@@ -376,7 +376,7 @@ actually use.
 
 - [Better Auth](Docs-Guides-Better-auth) — the authentication half.
 - [InsForge](Docs-Guides-Insforge) — the other shipped provider.
-- [Error Handling](Docs-Guides-Errors) — Safe Results and the error shapes used by
+- [Error Handling](Docs-Start-Errors) — Safe Results and the error shapes used by
   the guard.
 - [ADR-0008](Docs-Explanation-Decisions-Adr-0008-access-is-three-orthogonal-axes) —
   why the axes are split this way.

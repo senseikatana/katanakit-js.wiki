@@ -320,7 +320,7 @@ try {
 ```
 
 **Real use case** — global error boundaries: normalize the error first (see
-[Error helpers](Docs-Guides-Errors)) and log the normalized shape so every failure
+[Error helpers](Docs-Start-Errors)) and log the normalized shape so every failure
 is searchable and consistent.
 
 ## Utilities
@@ -389,7 +389,7 @@ interleave safely because neither one mutates shared logger state.
 
 - [NestJS adapter](Docs-Guides-Nestjs) — `KatanaLogger` forwards Nest logs to this
   service (`debug` and `verbose` collapse to `log`).
-- [Error helpers](Docs-Guides-Errors) — normalize errors before logging them with
+- [Error helpers](Docs-Start-Errors) — normalize errors before logging them with
   `useLoggerError`.
 - [DOM](Docs-Guides-Services-Dom) — the other zero-dependency core service, with the
   same method-by-method page format.

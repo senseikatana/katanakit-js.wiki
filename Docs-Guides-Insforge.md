@@ -90,5 +90,5 @@ if (result.ok) console.log(result.data.processed);
 ## Related
 
 - [HTTP Client](Docs-Guides-Services-Http-client) — the shared Safe Result shape.
-- [Error Handling](Docs-Guides-Errors) — normalizing edge-function failures.
+- [Error Handling](Docs-Start-Errors) — normalizing edge-function failures.
 - [Assistant](Docs-Guides-Assistant) — the Prisma persistence path when you own the database.

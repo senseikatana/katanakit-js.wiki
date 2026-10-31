@@ -87,8 +87,8 @@ numeric `status` → `statusCode` → `fallbackStatus` (`0`); `message` defaults
 
 ## Related
 
-- [Architecture](Docs-Guides-Architecture) — layers and conventions.
-- [Getting Started](Docs-Guides-Getting-started) — HTTP with Safe Results.
+- [Architecture](Docs-Start-Architecture) — layers and conventions.
+- [Getting Started](Docs-Start-Getting-started) — HTTP with Safe Results.
 - [Filesystem](Docs-Guides-Filesystem) — errno codes as Safe Results.
 - [Faker](Docs-Guides-Faker) — helpers that throw and how to wrap them.
 - [ADR-0001: Safe Results instead of exceptions](Docs-Explanation-Decisions-Adr-0001-safe-results) — why the contract exists.

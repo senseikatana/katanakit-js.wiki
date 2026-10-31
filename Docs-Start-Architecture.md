@@ -331,7 +331,7 @@ walks through the vocabulary with the currency converter as the worked example.
 - **Safe Result** — fallible operations return a discriminated union
   `{ data, error, ok }` instead of throwing. The generic `SafeResult<T, E>` is
   the base of `FetchResult<T>`, `FilesystemResult<T>`, `AstroServiceResult<T>`,
-  `AiResult<T>` and `RssResult`; see [Error Handling](Docs-Guides-Errors) and
+  `AiResult<T>` and `RssResult`; see [Error Handling](Docs-Start-Errors) and
   [ADR-0001](Docs-Explanation-Decisions-Adr-0001-safe-results).
 - **Single source of truth** — all contracts and shared types live in
   `src/types/`.

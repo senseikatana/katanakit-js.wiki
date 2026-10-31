@@ -1,17 +1,14 @@
 * **Start here**
   * [KatanaKit JS](Home)
   * [Documentation](Docs-index)
-  * [Getting Started](Docs-Guides-Getting-started)
   * [Tutorial: Your First API Client](Docs-Tutorials-First-api-client)
 
 * **Guides**
   * [Access Control](Docs-Guides-Access-control)
-  * [Architecture](Docs-Guides-Architecture)
   * [Assistant (Kitt)](Docs-Guides-Assistant)
   * [Better Auth](Docs-Guides-Better-auth)
   * [Bun Adapter](Docs-Guides-Bun-adapter)
   * [Currency Conversion](Docs-Guides-Currency)
-  * [Error Handling](Docs-Guides-Errors)
   * [Faker (seed data)](Docs-Guides-Faker)
   * [Filesystem (Node/Bun)](Docs-Guides-Filesystem)
   * [Framework Adapters](Docs-Guides-Framework-adapters)
@@ -21,7 +18,6 @@
   * [Notion](Docs-Guides-Notion)
   * [PhotoSwipe](Docs-Guides-Photoswipe)
   * [Query Client](Docs-Guides-Query-client)
-  * [Roadmap](Docs-Guides-Roadmap)
   * [Arrays](Docs-Guides-Services-Arrays)
   * [Astro Adapter](Docs-Guides-Services-Astro-adapter)
   * [Converter](Docs-Guides-Services-Converter)

@@ -6,7 +6,7 @@ it — with the full picture.
 
 - **[Why KatanaKit](Docs-Explanation-Why-katanakit)** — the goals behind the
   toolkit, its design stance and the cases where it is the wrong tool.
-- **[Architecture](Docs-Guides-Architecture)** — the hexagonal layout, layer by
+- **[Architecture](Docs-Start-Architecture)** — the hexagonal layout, layer by
   layer, and the design patterns that hold it together.
 - **[Service architecture](Docs-Explanation-Service-architecture)** — why every
   service is a Singleton facade: the Singleton/Facade/Observer/Strategy/DI

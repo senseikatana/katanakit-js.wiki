@@ -258,7 +258,7 @@ const url = kit.useBuildUrl("catalog", "productById", { params: { id: "p-42" } }
 **Real use case** — links you hand to another system (webhooks, report
 downloads, emails) where you want the URL without paying for a request. Call it
 during bootstrap when a config mistake should fail fast, or wrap it with
-[`useAttempt()`](Docs-Guides-Errors) when the failure belongs to the request.
+[`useAttempt()`](Docs-Start-Errors) when the failure belongs to the request.
 
 ### useFetch(apiName, endpointName, options?)
 
@@ -1056,7 +1056,7 @@ it("rejects a member with 403", () => {
 
 - [HTTP Client](Docs-Guides-Services-Http-client) — registration, URL building and
   every option the facade forwards.
-- [Error Handling](Docs-Guides-Errors) — the Safe Result contract and the
+- [Error Handling](Docs-Start-Errors) — the Safe Result contract and the
   `useAttempt()` helper.
 - [Framework Adapters](Docs-Guides-Framework-adapters) — the browser-side adapters
   sharing the same query client.

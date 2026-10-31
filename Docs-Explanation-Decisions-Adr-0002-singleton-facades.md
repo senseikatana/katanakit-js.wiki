@@ -45,6 +45,6 @@ injection and backwards compatibility.
 
 ## Links
 
-- [Architecture](Docs-Guides-Architecture) — the pattern table across all services.
+- [Architecture](Docs-Start-Architecture) — the pattern table across all services.
 - [HTTP Client](Docs-Guides-Services-Http-client) — wrapper vs. `getInstance()` in practice.
 - [Upgrade to v6](Docs-Guides-Upgrade-to-V6) — the `useInit*` → `define*Config` rename.

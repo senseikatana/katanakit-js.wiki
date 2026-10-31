@@ -216,7 +216,7 @@ useFormat(
   rejected, because neither `PlainDate` nor `PlainDateTime` accepts offsets.
 - Invalid input is logged through `useLogger` and then thrown as
   `new Error("Invalid date input: ...")`. Wrap the call with
-  [`useAttempt()`](Docs-Guides-Errors) at I/O boundaries.
+  [`useAttempt()`](Docs-Start-Errors) at I/O boundaries.
 - `number`, `Date` and `Temporal.Instant` inputs are converted to the runtime's
   time zone, so a server in UTC and a browser in UTC+2 can render different
   hours for the same instant. Pass `timeZone` in `options` or a
@@ -319,7 +319,7 @@ config.theme; // "dark"
 ```
 
 **Edge case** — for untrusted input (storage, network, user files), prefer
-[`useTryJsonParse()`](Docs-Guides-Errors), which returns a Safe Result instead of
+[`useTryJsonParse()`](Docs-Start-Errors), which returns a Safe Result instead of
 throwing, and validate the parsed shape with a schema before using it.
 
 ## Related
@@ -330,5 +330,5 @@ throwing, and validate the parsed shape with a schema before using it.
   `useFormat()`.
 - [Generator](Docs-Guides-Services-Generator) — `useSlugify()` and other string
   generators.
-- [Errors & Results](Docs-Guides-Errors) — `useTryJsonParse()` and Safe Results.
+- [Errors & Results](Docs-Start-Errors) — `useTryJsonParse()` and Safe Results.
 - [API Reference](https://senseikatana.com/en/docs/api/) — every export, generated from source.

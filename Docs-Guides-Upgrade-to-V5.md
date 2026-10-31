@@ -45,7 +45,7 @@ changes.
 - **Safe Result helpers** (5.2.0) — `useAttempt()`, `useTryJsonParse()` and
   `useErrorNormalize()` are now the recommended boundary helpers, and the
   ad-hoc `try/catch` blocks scattered through the library were collapsed into
-  them. See the [error handling guide](Docs-Guides-Errors).
+  them. See the [error handling guide](Docs-Start-Errors).
 - **Katana UI foundations** (5.2.0) — `@katanakit/ui`, a private workspace with
   framework-agnostic `useButton`/`useInput`/`useCard`/`useBadge`/`useAlert`
   styled by `katanakit-css`. Not published to npm yet.

@@ -48,5 +48,5 @@ lazy-import exception is invisible to the architecture test.
 ## Links
 
 - [ADR-0004: Hexagonal layout with a pure core](Docs-Explanation-Decisions-Adr-0004-hexagonal-core)
-- [Architecture](Docs-Guides-Architecture) — the layer rules contributors follow.
+- [Architecture](Docs-Start-Architecture) — the layer rules contributors follow.
 - [Service architecture](Docs-Explanation-Service-architecture) — why the port/adapter split exists.

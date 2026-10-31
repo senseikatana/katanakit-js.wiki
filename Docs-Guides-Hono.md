@@ -735,7 +735,7 @@ Request summary:
 
 - [HTTP Client](Docs-Guides-Services-Http-client) — `defineApiConfig()`, URL building
   and every fetch option the handlers forward.
-- [Error Handling](Docs-Guides-Errors) — the Safe Result contract behind
+- [Error Handling](Docs-Start-Errors) — the Safe Result contract behind
   `useSafeJson()`.
 - [Express Server](Docs-Guides-Services-Express-server) — the same conventions for
   Express, including `CORS_ORIGINS` and the capability guard.

@@ -438,7 +438,7 @@ function assertAge(age: number) {
 
 ## Related
 
-- [Error Handling](Docs-Guides-Errors) — the Safe Result contract, the full
+- [Error Handling](Docs-Start-Errors) — the Safe Result contract, the full
   `useAttempt` / `useTryJsonParse` / `useErrorNormalize` walkthrough and when
   not to use them.
 - [HTTP Client](Docs-Guides-Services-Http-client) — the fetch facade, which reads

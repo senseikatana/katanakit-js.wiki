@@ -2,10 +2,10 @@
 
 Browse the KatanaKit guides, tutorials, design notes and UI Kit references.
 
-- [Getting Started](Docs-Guides-Getting-started)
+- [Getting Started](undefined)
 - [First API Client Tutorial](Docs-Tutorials-First-api-client)
 - [Services](Docs-Guides-Services-index)
-- [Architecture](Docs-Guides-Architecture)
+- [Architecture](undefined)
 - [Explanation and decisions](Docs-Explanation-index)
 - [UI Kit](Docs-Ui-kit-index)
 

@@ -232,7 +232,7 @@ The site has four kinds of pages, one per reader need:
 | **Learn by building**, step by step | [Tutorial: Your First API Client](Docs-Tutorials-First-api-client) |
 | **Do a specific task** — HTTP client, framework, filesystem, bots | [Guides](Docs-Guides-Services-index) — [HTTP Client](Docs-Guides-Services-Http-client), [Query Client](Docs-Guides-Query-client), [Filesystem](Docs-Guides-Filesystem), [Notion](Docs-Guides-Notion), [WordPress](Docs-Guides-Wordpress), [InsForge](Docs-Guides-Insforge), [Kitt assistant](Docs-Guides-Assistant) |
 | **Look up an exact fact** — signature, option, error code | [Service pages](Docs-Guides-Services-index) and the generated [API Reference](https://senseikatana.com/en/docs/api/) |
-| **Understand why** it is built this way | [Why KatanaKit](Docs-Explanation-Why-katanakit), [Architecture](Docs-Guides-Architecture), [Decisions (ADRs)](Docs-Explanation-Decisions-index) |
+| **Understand why** it is built this way | [Why KatanaKit](Docs-Explanation-Why-katanakit), [Architecture](Docs-Start-Architecture), [Decisions (ADRs)](Docs-Explanation-Decisions-index) |
 
 The [Services overview](Docs-Guides-Services-index) lists every service with its one-line
 description.

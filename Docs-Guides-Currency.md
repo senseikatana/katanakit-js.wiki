@@ -3,7 +3,7 @@
 Convert an amount between two currencies with one call. Rates come from
 [Frankfurter](https://www.frankfurter.app/) (MIT, ECB reference rates, no API
 key) by default, every call returns a
-[Safe Result](Docs-Guides-Errors) and nothing throws. The five flat helpers cover the
+[Safe Result](Docs-Start-Errors) and nothing throws. The five flat helpers cover the
 usual jobs; the `CurrencyConverterService` facade underneath exposes the rest
 (cache control, snapshots, provider injection).
 
@@ -218,7 +218,7 @@ Frankfurter client on top of the kit's HTTP API.
 
 ## Related
 
-- [Errors & Results](Docs-Guides-Errors) — the Safe Result contract in depth.
+- [Errors & Results](Docs-Start-Errors) — the Safe Result contract in depth.
 - [ADR-0015](Docs-Explanation-Decisions-Adr-0015-cross-rates-through-a-pivot) — why
   pairs divide through a pivot instead of consuming the source's quote.
 - [ADR-0014](Docs-Explanation-Decisions-Adr-0014-frankfurter-ecb-rates) — why ECB
