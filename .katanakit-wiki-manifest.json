@@ -1,13 +1,13 @@
 {
   "pages": [
     "Home.md",
-    "Examples-Assistant-README.md",
-    "Examples-Assistant-Knowledge-base.md",
-    "Examples-Dashboard-README.md",
-    "Examples-Query-README.md",
-    "Examples-Seed-README.md",
-    "Packages-Ui-README.md",
-    "Packages-Ui-Tailwind-README.md",
+    "Docs-Examples-Assistant.md",
+    "Docs-Examples-Dashboard.md",
+    "Docs-Examples-Query.md",
+    "Docs-Examples-Seed.md",
+    "Docs-index.md",
+    "Docs-Packages-Katanakit-ui.md",
+    "Docs-Packages-Tailwind-components.md",
     "_Sidebar.md"
   ]
 }

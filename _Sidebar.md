@@ -1,11 +1,13 @@
 * **Start here**
   * [KatanaKit JS](Home)
+  * [Documentation](Docs-index)
 
-* **Examples and packages**
-  * [Kitt digital assistant (generic demo)](Examples-Assistant-README)
-  * [Knowledge base](Examples-Assistant-Knowledge-base)
-  * [Dashboard example](Examples-Dashboard-README)
-  * [Query examples](Examples-Query-README)
-  * [Seed data example](Examples-Seed-README)
-  * [@katanakit/ui](Packages-Ui-README)
-  * [Tailwind components](Packages-Ui-Tailwind-README)
+* **UI Kit**
+  * [@katanakit/ui](Docs-Packages-Katanakit-ui)
+  * [Tailwind components](Docs-Packages-Tailwind-components)
+
+* **Examples**
+  * [Assistant demo](Docs-Examples-Assistant)
+  * [Dashboard example](Docs-Examples-Dashboard)
+  * [Query examples](Docs-Examples-Query)
+  * [Seed data example](Docs-Examples-Seed)
