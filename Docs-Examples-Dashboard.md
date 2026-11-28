@@ -34,9 +34,9 @@ assets are vendored.
 | Loading toast timer | `onSetTimeout()` (TimingService) |
 | DOM assembly | `onCreateElement()`, `onAppend()`, `onSetAttribute()`, `onSetText()`, `onSetHtml()`, `onOn()` (DOM helpers) |
 
-Docs: [components](https://samuraicoder.dev/docs/ui-kit/components/button) ·
-[CSS framework](https://samuraicoder.dev/docs/ui-kit/css/) ·
-[Tailwind & presets](https://samuraicoder.dev/docs/ui-kit/css/integrations/tailwind).
+Docs: [components](Docs-Ui-kit-Components-Button) ·
+[CSS framework](Docs-Ui-kit-Css-index) ·
+[Tailwind & presets](Docs-Ui-kit-Css-Integrations-Tailwind).
 
 ## Compose it
 
@@ -545,6 +545,6 @@ source instead of a published copy. Adapt the same files in a consumer app once
   writes the attribute, nothing recompiles.
 - To compose the same CSS with a Tailwind 4 pipeline (optionally FlyonUI or
   daisyUI), follow
-  [Tailwind & presets](https://samuraicoder.dev/docs/ui-kit/css/integrations/tailwind).
+  [Tailwind & presets](Docs-Ui-kit-Css-Integrations-Tailwind).
 - `@katanakit/ui` is not published yet (roadmap phase 5); the example imports
   the workspace build on purpose.
